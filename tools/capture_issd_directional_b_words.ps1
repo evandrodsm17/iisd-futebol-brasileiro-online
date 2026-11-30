@@ -1,12 +1,13 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Up','UpRight','Right','DownRight','Down','DownLeft','Left','UpLeft')][string[]]$Directions,
- [ValidateSet('directional-b-words','directional-b-ground','directional-b-transition','directional-b-receipt','directional-b-receipt-route','directional-b-receipt-store','directional-b-priority')][string]$Group='directional-b-words', [switch]$GroundHooks, [switch]$TransitionHooks, [switch]$ReceiptHooks, [switch]$PriorityTest)
+ [ValidateSet('directional-b-words','directional-b-ground','directional-b-transition','directional-b-receipt','directional-b-receipt-route','directional-b-receipt-store','directional-b-priority','directional-b-priority-inverted')][string]$Group='directional-b-words', [switch]$GroundHooks, [switch]$TransitionHooks, [switch]$ReceiptHooks, [switch]$PriorityTest, [switch]$PriorityOpponent)
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $taskExe = Join-Path $taskRoot 'analysis\movement-progression-probe\bizhawk-2.11\EmuHawk.exe'
 $taskLua = Join-Path $taskRoot 'tools\probe_issd_directional_b_ball.lua'
 $taskRom = Join-Path $taskRoot 'International Superstar Soccer Deluxe\International Superstar Soccer Deluxe (USA).sfc'
 if ($PriorityTest -and (-not $ReceiptHooks -or $Group -ne 'directional-b-priority' -or $Directions.Count -ne 1 -or $Directions[0] -ne 'Left')) { throw 'Teste sintético exige captura isolada Left com ReceiptHooks.' }
-if ($PriorityTest) { $env:ISSD_RECEIPT_PRIORITY_TEST = '1' } else { Remove-Item Env:ISSD_RECEIPT_PRIORITY_TEST -ErrorAction SilentlyContinue }
+if ($PriorityOpponent -and (-not $ReceiptHooks -or $PriorityTest -or $Group -ne 'directional-b-priority-inverted' -or $Directions.Count -ne 1 -or $Directions[0] -ne 'Right')) { throw 'Teste sintético invertido exige captura isolada Right com ReceiptHooks.' }
+if ($PriorityTest) { $env:ISSD_RECEIPT_PRIORITY_TEST = '1' } elseif ($PriorityOpponent) { $env:ISSD_RECEIPT_PRIORITY_TEST = '2' } else { Remove-Item Env:ISSD_RECEIPT_PRIORITY_TEST -ErrorAction SilentlyContinue }
 foreach ($taskDirection in $Directions) {
  $taskOutput = Join-Path $taskRoot "analysis\$Group\$taskDirection"
  New-Item -ItemType Directory -Force -Path $taskOutput | Out-Null

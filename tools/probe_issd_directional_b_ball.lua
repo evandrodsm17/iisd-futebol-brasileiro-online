@@ -13,7 +13,9 @@ local receipt=receiptPath and assert(io.open(receiptPath,'w')) or nil
 local injected=false
 if receipt then
  local function reg(name)local ok,v=pcall(emu.getregister,name);return ok and type(v)=='number' and v or -1 end
- local priorityTest=os.getenv('ISSD_RECEIPT_PRIORITY_TEST')=='1'
+ local priorityMode=os.getenv('ISSD_RECEIPT_PRIORITY_TEST')
+ local priorityTest=priorityMode=='1' or priorityMode=='2'
+ assert(not priorityMode or priorityTest,'Unknown priority test')
  assert(not priorityTest or os.getenv('ISSD_AUTO_REPLAY_STATE'),'Priority test requires an isolated replay')
  receipt:write('{"type":"session_start","schema":"issd-directional-b-receipt-hooks/v1"}\n')
  local function record(kind,site)
@@ -24,14 +26,16 @@ if receipt then
    kind,frame,site,reg('PC'),reg('PB'),d,reg('A'),reg('X'),reg('Y'),reg('Flag C'),stack,returnWord,u(0xa6),u(0x430),u(0x408),u(0x40c),u(0x410),valid and u(d+8) or 0,valid and u(d+12) or 0,valid and u(d+16) or 0,valid and u(d+0x9a) or 0,valid and u(d+0x68) or 0))
  end
  for _,pair in ipairs({{0x84e8b0,'84E8B0'},{0x84e8bd,'84E8BD'},{0x84e8e4,'84E8E4'},{0x84e8e7,'84E8E7'},{0x84e8e9,'84E8E9'},{0x84e902,'84E902'},{0x84e91e,'84E91E'},
-  {0x84bce7,'84BCE7'},{0x84b9ec,'84B9EC'},{0x84ba01,'84BA01'},{0x84ba6f,'84BA6F'},{0x84baa8,'84BAA8'},{0x84bab7,'84BAB7'},{0x84bafb,'84BAFB'},{0x84bb14,'84BB14'},{0x84bb3b,'84BB3B'},{0x84bb79,'84BB79'},{0x84bb84,'84BB84'},
+  {0x8486ef,'8486EF'},{0x84bce7,'84BCE7'},{0x84b9ec,'84B9EC'},{0x84b9f7,'84B9F7'},{0x84ba01,'84BA01'},{0x84ba6f,'84BA6F'},{0x84baa8,'84BAA8'},{0x84bab7,'84BAB7'},{0x84bafb,'84BAFB'},{0x84bb14,'84BB14'},{0x84bb3b,'84BB3B'},{0x84bb79,'84BB79'},{0x84bb84,'84BB84'},
   {0x85eece,'85EECE'},{0x85eed5,'85EED5'},{0x85eed8,'85EED8'},{0x85f8c5,'85F8C5'},{0x85f11a,'85F11A'},{0x85f192,'85F192'},{0x85f195,'85F195'}}) do
   local address,name=pair[1],pair[2];assert(event.onmemoryexecute(function()
-   if priorityTest and not injected and name=='84E8B0' and emu.framecount()==4286 and reg('D')==0x1300 and u(0xa6)==0 then
+   local actor=priorityMode=='1' and 0x1300 or 0x0f00
+   local frame=priorityMode=='1' and 4286 or 4294
+   if priorityTest and not injected and name=='84E8B0' and emu.framecount()==frame and reg('D')==actor and u(0xa6)==0 then
     record('intervention_before',name)
-    mainmemory.write_u16_le(0x1308,(u(0x408)+10)%0x10000)
-    mainmemory.write_u16_le(0x130c,(u(0x40c)+7)%0x10000)
-    mainmemory.write_u16_le(0x1310,0)
+    mainmemory.write_u16_le(actor+8,(u(0x408)+10)%0x10000)
+    mainmemory.write_u16_le(actor+12,(u(0x40c)+7)%0x10000)
+    mainmemory.write_u16_le(actor+16,0)
     injected=true;record('intervention_after',name)
    end
    record('exec',name)
@@ -75,7 +79,7 @@ out:write('{"type":"session_end"}\n');out:close()
 if hooks then hooks:write('{"type":"session_end"}\n');hooks:close() end
 if transitions then transitions:write('{"type":"session_end"}\n');transitions:close() end
 if receipt then
- if os.getenv('ISSD_RECEIPT_PRIORITY_TEST')=='1' then assert(injected,'Priority intervention was not reached') end
+ if os.getenv('ISSD_RECEIPT_PRIORITY_TEST') then assert(injected,'Priority intervention was not reached') end
  receipt:write('{"type":"session_end"}\n');receipt:close()
 end
 client.exit()
