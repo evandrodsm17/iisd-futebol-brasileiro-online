@@ -5,6 +5,7 @@ import {ballFootTarget} from './dribble-contact.mjs';
 import {Y_NATIVE_PER_WORLD} from './ball-contact.mjs';
 import {advanceShotAirborne} from './shot-model.mjs';
 import {releaseHeldGoalkeeperPass} from './goalkeeper-model.mjs';
+import {choosePassTarget,planGroundPass} from './pass-model.mjs';
 
 test('online shots follow the local airborne update and cannot be picked up in flight',()=>{
  const opponent={team:1,x:100,y:50,vx:0,vy:0};
@@ -70,6 +71,21 @@ test('a short ground pass can reach a teammate immediately without rebounding to
   assert.equal(pass.owner,teammate);assert.equal(pass.passSender,null);assert.equal(pass.passRolling,false);
   const alone=makeBall();advanceOnlineBall(alone,[passer],1,team,50);assert.equal(alone.owner,null);
   const interception=makeBall();advanceOnlineBall(interception,[passer,opponent],1,team,50);assert.equal(interception.owner,opponent);
+ }
+});
+
+test('an opponent in the path can intercept an assisted pass intended for a teammate',()=>{
+ for(const team of [0,1]){
+  const passer={team,x:0,y:0},receiver={team,x:100,y:0},opponent={team:1-team,x:45,y:0};
+  const ball={x:0,y:0,z:0,vz:0,owner:null,passRolling:true,passSender:passer};
+  const players=[passer,receiver,opponent],target=choosePassTarget(players,passer,ball,{x:1,y:0});
+  assert.equal(target,receiver);
+  const plan=planGroundPass(ball,{x:1,y:0},target);
+  ball.vx=plan.direction.x*plan.speed;ball.vy=plan.direction.y*plan.speed;
+  let lastTeam=team;
+  for(let tick=1;tick<=80&&!ball.owner;tick++)lastTeam=advanceOnlineBall(ball,players,1,lastTeam,tick*1000/60);
+  assert.equal(ball.owner,opponent);assert.equal(lastTeam,1-team);
+  assert.equal(ball.passSender,null);assert.equal(ball.passRolling,false);
  }
 });
 

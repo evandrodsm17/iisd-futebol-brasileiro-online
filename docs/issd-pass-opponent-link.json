@@ -1,0 +1,101 @@
+{
+  "schema": "issd-pass-opponent-link/v1",
+  "state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "cases": {
+    "Left": {
+      "trace_sha256": "01cfe5fff84745ca83f69691aa748e06b8f3dc41f65d39abd6cdfeb459e3de99",
+      "words_sha256": "eb6fe0ea6013321fdb2fa93b83f5dcd331bcbec175e1dea6a0d39b4a68a0bb68",
+      "release_frame": 4283,
+      "link_frame": 4287,
+      "linked_actor": 3584,
+      "source_team": 3584,
+      "linked_team": 3328,
+      "initial_relative_16_16": {
+        "x": -1233408,
+        "y": -460288
+      },
+      "release_velocity_16_16": {
+        "vx": -236544,
+        "vy": -25856,
+        "vz": -90112
+      },
+      "ball_samples": [
+        {
+          "z": -90112,
+          "vx": -236544,
+          "vy": -25856,
+          "vz": -90112
+        },
+        {
+          "z": -172032,
+          "vx": -236544,
+          "vy": -25856,
+          "vz": -81920
+        },
+        {
+          "z": -245760,
+          "vx": -236544,
+          "vy": -25856,
+          "vz": -73728
+        },
+        {
+          "z": -311296,
+          "vx": -236544,
+          "vy": -25856,
+          "vz": -65536
+        }
+      ]
+    },
+    "UpLeft": {
+      "trace_sha256": "2283cc7d17c1b00c16c51afeb0ab4e90e965b1dd1ecdc445a659ee0e10783e38",
+      "words_sha256": "abee999d70f684b6f5ccb708606c992f1e68ebebcc456d6c9f7f7e06ac5de8ce",
+      "release_frame": 4283,
+      "link_frame": 4287,
+      "linked_actor": 3584,
+      "source_team": 3584,
+      "linked_team": 3328,
+      "initial_relative_16_16": {
+        "x": -1233408,
+        "y": -460288
+      },
+      "release_velocity_16_16": {
+        "vx": -236544,
+        "vy": -25856,
+        "vz": -90112
+      },
+      "ball_samples": [
+        {
+          "z": -90112,
+          "vx": -236544,
+          "vy": -25856,
+          "vz": -90112
+        },
+        {
+          "z": -172032,
+          "vx": -236544,
+          "vy": -25856,
+          "vz": -81920
+        },
+        {
+          "z": -245760,
+          "vx": -236544,
+          "vy": -25856,
+          "vz": -73728
+        },
+        {
+          "z": -311296,
+          "vx": -236544,
+          "vy": -25856,
+          "vz": -65536
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "One saved state, weather, player and control configuration; B is not proven to be a normal pass in every context.",
+    "The later opposing link is compatible with interception but the instruction and cause of the link were not captured.",
+    "Matching values cover only the listed recorded fields, not the complete emulator state.",
+    "No general interception radius, selection priority, input direction mapping, or browser scale is established.",
+    "The original ROM and raw captures remain local."
+  ]
+}
