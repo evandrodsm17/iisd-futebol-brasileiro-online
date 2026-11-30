@@ -16,10 +16,13 @@ if receipt then
  local function record(kind,site)
   local frame=emu.framecount();if frame<4275 or frame>4320 then return end
   local d=reg('D');local valid=d>=0x500 and d<=0x1a00 and d%0x100==0
-  receipt:write(string.format('{"type":"%s","frame":%d,"site":"%s","pc":%d,"pb":%d,"d":%d,"a":%d,"x":%d,"y":%d,"carry":%d,"link_a6":%d,"ball_type":%d,"ball_x":%d,"ball_y":%d,"ball_z":%d,"actor_x":%d,"actor_y":%d,"actor_z":%d,"actor_team":%d,"actor_68":%d}\n',
-   kind,frame,site,reg('PC'),reg('PB'),d,reg('A'),reg('X'),reg('Y'),reg('Flag C'),u(0xa6),u(0x430),u(0x408),u(0x40c),u(0x410),valid and u(d+8) or 0,valid and u(d+12) or 0,valid and u(d+16) or 0,valid and u(d+0x9a) or 0,valid and u(d+0x68) or 0))
+  local stack=reg('S');local returnWord=stack>=0 and stack<0xffff and u(stack+1) or -1
+  receipt:write(string.format('{"type":"%s","frame":%d,"site":"%s","pc":%d,"pb":%d,"d":%d,"a":%d,"x":%d,"y":%d,"carry":%d,"stack":%d,"stack_word":%d,"link_a6":%d,"ball_type":%d,"ball_x":%d,"ball_y":%d,"ball_z":%d,"actor_x":%d,"actor_y":%d,"actor_z":%d,"actor_team":%d,"actor_68":%d}\n',
+   kind,frame,site,reg('PC'),reg('PB'),d,reg('A'),reg('X'),reg('Y'),reg('Flag C'),stack,returnWord,u(0xa6),u(0x430),u(0x408),u(0x40c),u(0x410),valid and u(d+8) or 0,valid and u(d+12) or 0,valid and u(d+16) or 0,valid and u(d+0x9a) or 0,valid and u(d+0x68) or 0))
  end
- for _,pair in ipairs({{0x84e8b0,'84E8B0'},{0x84e8bd,'84E8BD'},{0x84e8e4,'84E8E4'},{0x84e8e7,'84E8E7'},{0x84e8e9,'84E8E9'},{0x84e902,'84E902'},{0x84e91e,'84E91E'},{0x85f11a,'85F11A'},{0x85f192,'85F192'},{0x85f195,'85F195'}}) do
+ for _,pair in ipairs({{0x84e8b0,'84E8B0'},{0x84e8bd,'84E8BD'},{0x84e8e4,'84E8E4'},{0x84e8e7,'84E8E7'},{0x84e8e9,'84E8E9'},{0x84e902,'84E902'},{0x84e91e,'84E91E'},
+  {0x84bce7,'84BCE7'},{0x84b9ec,'84B9EC'},{0x84ba01,'84BA01'},{0x84ba6f,'84BA6F'},{0x84baa8,'84BAA8'},{0x84bab7,'84BAB7'},{0x84bafb,'84BAFB'},{0x84bb14,'84BB14'},{0x84bb3b,'84BB3B'},{0x84bb79,'84BB79'},{0x84bb84,'84BB84'},
+  {0x85eece,'85EECE'},{0x85eed5,'85EED5'},{0x85eed8,'85EED8'},{0x85f8c5,'85F8C5'},{0x85f11a,'85F11A'},{0x85f192,'85F192'},{0x85f195,'85F195'}}) do
   local address,name=pair[1],pair[2];assert(event.onmemoryexecute(function()record('exec',name)end,address,'issd-receipt-'..name))
  end
  for _,pair in ipairs({{0x00a6,'a6-low'},{0x7e00a6,'a6-wram-low'}}) do

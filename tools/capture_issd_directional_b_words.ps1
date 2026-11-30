@@ -1,5 +1,5 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Up','UpRight','Right','DownRight','Down','DownLeft','Left','UpLeft')][string[]]$Directions,
- [ValidateSet('directional-b-words','directional-b-ground','directional-b-transition','directional-b-receipt')][string]$Group='directional-b-words', [switch]$GroundHooks, [switch]$TransitionHooks, [switch]$ReceiptHooks)
+ [ValidateSet('directional-b-words','directional-b-ground','directional-b-transition','directional-b-receipt','directional-b-receipt-route','directional-b-receipt-store')][string]$Group='directional-b-words', [switch]$GroundHooks, [switch]$TransitionHooks, [switch]$ReceiptHooks)
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $taskExe = Join-Path $taskRoot 'analysis\movement-progression-probe\bizhawk-2.11\EmuHawk.exe'
