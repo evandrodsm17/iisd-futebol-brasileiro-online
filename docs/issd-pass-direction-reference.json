@@ -1,0 +1,61 @@
+{
+  "schema": "issd-pass-direction-reference/v1",
+  "state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "cases": {
+    "Up": {
+      "trace_sha256": "cd37fad9cd310acfe53781b667207ffe4a2646737f99763ff5b2bfef392ad1af",
+      "words_sha256": "aea85e7f15dbe193133f01b9ede0948558e7535bbd30aeba52df08c258120c1f",
+      "release_frame": 4281,
+      "link_frame": 4312,
+      "linked_actor": 4864,
+      "initial_relative_16_16": {
+        "x": -1171200,
+        "y": -7059968
+      },
+      "release_velocity_16_16": {
+        "vx": -39680,
+        "vy": -236544,
+        "vz": -90112
+      },
+      "observed_frames_until_link": 31,
+      "relative_steps_using_previous_velocity": 29,
+      "relative_steps_using_current_velocity": 1,
+      "players_same_team": true,
+      "player_offset_16_16": {
+        "x": -489216,
+        "y": -7355648
+      }
+    },
+    "Right": {
+      "trace_sha256": "04d442893ecb1eaa759b5fb38ed6f12d9290fb74d0d9e2ad5ee9af1f95118eda",
+      "words_sha256": "b016fae275a92f292df5bd03380984c88176376727c7d53440d4c8d68aee68aa",
+      "release_frame": 4281,
+      "link_frame": 4295,
+      "linked_actor": 4608,
+      "initial_relative_16_16": {
+        "x": 6907136,
+        "y": 1270528
+      },
+      "release_velocity_16_16": {
+        "vx": 493824,
+        "vy": 86784,
+        "vz": -90112
+      },
+      "observed_frames_until_link": 14,
+      "relative_steps_using_previous_velocity": 13,
+      "relative_steps_using_current_velocity": 0,
+      "players_same_team": true,
+      "player_offset_16_16": {
+        "x": 8122624,
+        "y": 1298176
+      }
+    }
+  },
+  "limitations": [
+    "Two inputs from one saved state, player and control configuration; B is not proven to be a normal pass in all contexts.",
+    "The later same-team ball link does not prove intentional recipient selection.",
+    "One Up replay includes a bounce; frame-end velocities do not prove full contact or trajectory rules.",
+    "Native-to-browser scaling and any interpolation between directions remain hypotheses.",
+    "Original ROM and raw capture files remain local."
+  ]
+}

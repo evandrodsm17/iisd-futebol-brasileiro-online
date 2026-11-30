@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {choosePassTarget,planGroundPass,PASS_FRICTION,PASS_REFERENCE} from './pass-model.mjs';
+import {choosePassTarget,planGroundPass,PASS_FRICTION,PASS_REFERENCE,PASS_UP_REFERENCE} from './pass-model.mjs';
 import {advanceOnlineBall} from './online-ball.mjs';
 import {X_NATIVE_PER_WORLD,Y_NATIVE_PER_WORLD} from './ball-contact.mjs';
 import {readFileSync} from 'node:fs';
@@ -27,5 +27,14 @@ initial.vx=reference.direction.x*reference.speed;initial.vy=reference.direction.
 let receivedTick=0;
 for(let tick=1;tick<=30&&!initial.owner;tick++){advanceOnlineBall(initial,[origin,target],1,0,tick*1000/60);if(initial.owner)receivedTick=tick;}
 assert.equal(initial.owner,target);assert.ok(receivedTick>=11&&receivedTick<=15,`recepção da referência no quadro ${receivedTick}`);
+const directions=JSON.parse(readFileSync(new URL('../docs/issd-pass-direction-reference.json',import.meta.url),'utf8'));
+const up=directions.cases.Up,upReceiver={team:0,x:up.initial_relative_16_16.x/65536/X_NATIVE_PER_WORLD,y:up.initial_relative_16_16.y/65536/Y_NATIVE_PER_WORLD};
+const upBall={x:0,y:0,z:0,vz:0,gravity:.125,owner:null,passRolling:true,passSender:origin};
+const upPlan=planGroundPass(upBall,{x:0,y:-1},upReceiver);
+assert.ok(PASS_UP_REFERENCE.speed<PASS_REFERENCE.speed,'referência superior usa força menor');
+assert.ok(Math.abs(PASS_UP_REFERENCE.distance-Math.hypot(upReceiver.x,upReceiver.y))<1e-12);
+upBall.vx=upPlan.direction.x*upPlan.speed;upBall.vy=upPlan.direction.y*upPlan.speed;
+let upTick=0;for(let tick=1;tick<=60&&!upBall.owner;tick++){advanceOnlineBall(upBall,[origin,upReceiver],1,0,tick*1000/60);if(upBall.owner)upTick=tick;}
+assert.equal(upBall.owner,upReceiver);assert.ok(Math.abs(upTick-up.observed_frames_until_link)<=1,`recepção superior no quadro ${upTick}`);
 assert.throws(()=>planGroundPass(ball,{x:0,y:0}),RangeError);
 console.log('OK: alvo na direção, passe livre, atrito e alcance proporcional');

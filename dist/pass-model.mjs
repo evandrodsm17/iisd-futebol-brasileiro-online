@@ -1,4 +1,4 @@
-import {X_NATIVE_PER_WORLD,Y_NATIVE_PER_WORLD} from './ball-contact.mjs';
+import {X_NATIVE_PER_WORLD,Y_NATIVE_PER_WORLD,browserContact} from './ball-contact.mjs';
 // Ground friction and coordinate scaling remain browser approximations.
 export const PASS_FRICTION=0.04;
 const MAX_TARGET_DISTANCE=150,MIN_TARGET_DISTANCE=12,MIN_ALIGNMENT=0.6;
@@ -9,6 +9,23 @@ export const PASS_REFERENCE=Object.freeze({
  distance:Math.hypot(6907136/65536/X_NATIVE_PER_WORLD,1270528/65536/Y_NATIVE_PER_WORLD),
  speed:Math.hypot(493824/65536/X_NATIVE_PER_WORLD,86784/65536/Y_NATIVE_PER_WORLD),
 });
+// Fit one Up replay's observed link time using the current ground-contact and
+// friction model. The conversion and interpolation to other angles are web
+// approximations, not a recovered general rule for the original game.
+const upTarget={x:-1171200/65536/X_NATIVE_PER_WORLD,y:-7059968/65536/Y_NATIVE_PER_WORLD};
+const upDistance=Math.hypot(upTarget.x,upTarget.y),upWeight=-upTarget.y/upDistance;
+function reachesUpReference(initialSpeed){
+ let x=0,y=0,speed=initialSpeed;
+ for(let tick=1;tick<=31;tick++){
+  x+=upTarget.x/upDistance*speed;y+=upTarget.y/upDistance*speed;
+  if(browserContact(upTarget,{x,y,z:0}))return true;
+  speed=Math.max(0,speed-PASS_FRICTION);
+ }
+ return false;
+}
+let low=0,high=PASS_REFERENCE.speed;
+for(let i=0;i<40;i++){const mid=(low+high)/2;if(reachesUpReference(mid))high=mid;else low=mid;}
+export const PASS_UP_REFERENCE=Object.freeze({distance:upDistance,speed:high,frames:31});
 
 export function choosePassTarget(players,actor,ball,direction){
  if(!Array.isArray(players)||!actor||![ball?.x,ball?.y,direction?.x,direction?.y].every(Number.isFinite))return null;
@@ -32,9 +49,14 @@ export function planGroundPass(ball,direction,target=null,profile='outfield'){
  if(target&&[target.x,target.y].every(Number.isFinite)){
   dx=target.x-ball.x;dy=target.y-ball.y;
   const distance=Math.hypot(dx,dy);
-  if(distance>0)speed=profile==='keeper'
-   ?Math.min(3.6,Math.sqrt(2*PASS_FRICTION*(distance+4)))
-   :PASS_REFERENCE.speed*Math.sqrt(Math.min(1,distance/PASS_REFERENCE.distance));
+  if(distance>0){
+   if(profile==='keeper')speed=Math.min(3.6,Math.sqrt(2*PASS_FRICTION*(distance+4)));
+   else {
+    const upward=Math.min(1,Math.max(0,-dy/distance)/upWeight);
+    const directionalScale=1-upward*(1-PASS_UP_REFERENCE.speed/PASS_REFERENCE.speed);
+    speed=PASS_REFERENCE.speed*Math.sqrt(Math.min(1,distance/PASS_REFERENCE.distance))*directionalScale;
+   }
+  }
  }
  const length=Math.hypot(dx,dy);
  if(!length)throw new RangeError('Direção de passe inválida');
