@@ -36,5 +36,16 @@ assert.ok(Math.abs(PASS_UP_REFERENCE.distance-Math.hypot(upReceiver.x,upReceiver
 upBall.vx=upPlan.direction.x*upPlan.speed;upBall.vy=upPlan.direction.y*upPlan.speed;
 let upTick=0;for(let tick=1;tick<=60&&!upBall.owner;tick++){advanceOnlineBall(upBall,[origin,upReceiver],1,0,tick*1000/60);if(upBall.owner)upTick=tick;}
 assert.equal(upBall.owner,upReceiver);assert.ok(Math.abs(upTick-up.observed_frames_until_link)<=1,`recepção superior no quadro ${upTick}`);
+// The direction calibration must not leave a stationary selected teammate
+// permanently out of reach at the edge of the browser's targeting range.
+for(const [x,y] of [[0,-150],[106,-106],[-106,-106],[150,0],[0,150]]){
+ const receiver={team:0,x,y},rolling={x:0,y:0,z:0,owner:null,passRolling:true,passSender:origin};
+ assert.equal(choosePassTarget([origin,receiver],origin,rolling,{x,y}),receiver);
+ const attempt=planGroundPass(rolling,{x,y},receiver);
+ rolling.vx=attempt.direction.x*attempt.speed;rolling.vy=attempt.direction.y*attempt.speed;
+ for(let tick=1;tick<=180&&!rolling.owner;tick++)advanceOnlineBall(rolling,[origin,receiver],1,0,tick*1000/60);
+ assert.equal(rolling.owner,receiver,`passe deve alcançar companheiro parado em ${x},${y}`);
+ assert.ok(attempt.speed<=PASS_REFERENCE.speed);
+}
 assert.throws(()=>planGroundPass(ball,{x:0,y:0}),RangeError);
 console.log('OK: alvo na direção, passe livre, atrito e alcance proporcional');

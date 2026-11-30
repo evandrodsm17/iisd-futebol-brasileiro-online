@@ -27,6 +27,19 @@ let low=0,high=PASS_REFERENCE.speed;
 for(let i=0;i<40;i++){const mid=(low+high)/2;if(reachesUpReference(mid))high=mid;else low=mid;}
 export const PASS_UP_REFERENCE=Object.freeze({distance:upDistance,speed:high,frames:31});
 
+// Browser-only safeguard: a chosen stationary receiver should be reachable
+// under the current rolling friction and contact geometry. This does not
+// model a moving receiver, interception, or a recovered native targeting rule.
+function reachesReceiver(ball, target, direction, initialSpeed){
+ let x=ball.x,y=ball.y,speed=initialSpeed;
+ while(speed>0){
+  x+=direction.x*speed;y+=direction.y*speed;
+  if(browserContact(target,{x,y,z:0}))return true;
+  speed=Math.max(0,speed-PASS_FRICTION);
+ }
+ return false;
+}
+
 export function choosePassTarget(players,actor,ball,direction){
  if(!Array.isArray(players)||!actor||![ball?.x,ball?.y,direction?.x,direction?.y].every(Number.isFinite))return null;
  const directionLength=Math.hypot(direction.x,direction.y);if(!directionLength)return null;
@@ -55,6 +68,14 @@ export function planGroundPass(ball,direction,target=null,profile='outfield'){
     const upward=Math.min(1,Math.max(0,-dy/distance)/upWeight);
     const directionalScale=1-upward*(1-PASS_UP_REFERENCE.speed/PASS_REFERENCE.speed);
     speed=PASS_REFERENCE.speed*Math.sqrt(Math.min(1,distance/PASS_REFERENCE.distance))*directionalScale;
+    const unit={x:dx/distance,y:dy/distance};
+    if(!reachesReceiver(ball,target,unit,speed)){
+     let lower=speed,upper=PASS_REFERENCE.speed;
+     if(reachesReceiver(ball,target,unit,upper)){
+      for(let i=0;i<32;i++){const mid=(lower+upper)/2;if(reachesReceiver(ball,target,unit,mid))upper=mid;else lower=mid;}
+      speed=Math.min(PASS_REFERENCE.speed,upper+0.001);
+     }
+    }
    }
   }
  }
