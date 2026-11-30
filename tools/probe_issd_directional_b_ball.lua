@@ -10,8 +10,11 @@ local transitionPath=os.getenv('ISSD_BALL_TRANSITION_OUTPUT')
 local transitions=transitionPath and assert(io.open(transitionPath,'w')) or nil
 local receiptPath=os.getenv('ISSD_BALL_RECEIPT_OUTPUT')
 local receipt=receiptPath and assert(io.open(receiptPath,'w')) or nil
+local injected=false
 if receipt then
  local function reg(name)local ok,v=pcall(emu.getregister,name);return ok and type(v)=='number' and v or -1 end
+ local priorityTest=os.getenv('ISSD_RECEIPT_PRIORITY_TEST')=='1'
+ assert(not priorityTest or os.getenv('ISSD_AUTO_REPLAY_STATE'),'Priority test requires an isolated replay')
  receipt:write('{"type":"session_start","schema":"issd-directional-b-receipt-hooks/v1"}\n')
  local function record(kind,site)
   local frame=emu.framecount();if frame<4275 or frame>4320 then return end
@@ -23,7 +26,16 @@ if receipt then
  for _,pair in ipairs({{0x84e8b0,'84E8B0'},{0x84e8bd,'84E8BD'},{0x84e8e4,'84E8E4'},{0x84e8e7,'84E8E7'},{0x84e8e9,'84E8E9'},{0x84e902,'84E902'},{0x84e91e,'84E91E'},
   {0x84bce7,'84BCE7'},{0x84b9ec,'84B9EC'},{0x84ba01,'84BA01'},{0x84ba6f,'84BA6F'},{0x84baa8,'84BAA8'},{0x84bab7,'84BAB7'},{0x84bafb,'84BAFB'},{0x84bb14,'84BB14'},{0x84bb3b,'84BB3B'},{0x84bb79,'84BB79'},{0x84bb84,'84BB84'},
   {0x85eece,'85EECE'},{0x85eed5,'85EED5'},{0x85eed8,'85EED8'},{0x85f8c5,'85F8C5'},{0x85f11a,'85F11A'},{0x85f192,'85F192'},{0x85f195,'85F195'}}) do
-  local address,name=pair[1],pair[2];assert(event.onmemoryexecute(function()record('exec',name)end,address,'issd-receipt-'..name))
+  local address,name=pair[1],pair[2];assert(event.onmemoryexecute(function()
+   if priorityTest and not injected and name=='84E8B0' and emu.framecount()==4286 and reg('D')==0x1300 and u(0xa6)==0 then
+    record('intervention_before',name)
+    mainmemory.write_u16_le(0x1308,(u(0x408)+10)%0x10000)
+    mainmemory.write_u16_le(0x130c,(u(0x40c)+7)%0x10000)
+    mainmemory.write_u16_le(0x1310,0)
+    injected=true;record('intervention_after',name)
+   end
+   record('exec',name)
+  end,address,'issd-receipt-'..name))
  end
  for _,pair in ipairs({{0x00a6,'a6-low'},{0x7e00a6,'a6-wram-low'}}) do
   local address,name=pair[1],pair[2];assert(event.onmemorywrite(function()record('write',name)end,address,'issd-receipt-'..name,'System Bus'))
@@ -62,5 +74,8 @@ dofile(assert(os.getenv('ISSD_AUTO_PROBE_SCRIPT')))
 out:write('{"type":"session_end"}\n');out:close()
 if hooks then hooks:write('{"type":"session_end"}\n');hooks:close() end
 if transitions then transitions:write('{"type":"session_end"}\n');transitions:close() end
-if receipt then receipt:write('{"type":"session_end"}\n');receipt:close() end
+if receipt then
+ if os.getenv('ISSD_RECEIPT_PRIORITY_TEST')=='1' then assert(injected,'Priority intervention was not reached') end
+ receipt:write('{"type":"session_end"}\n');receipt:close()
+end
 client.exit()

@@ -1,10 +1,12 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Up','UpRight','Right','DownRight','Down','DownLeft','Left','UpLeft')][string[]]$Directions,
- [ValidateSet('directional-b-words','directional-b-ground','directional-b-transition','directional-b-receipt','directional-b-receipt-route','directional-b-receipt-store')][string]$Group='directional-b-words', [switch]$GroundHooks, [switch]$TransitionHooks, [switch]$ReceiptHooks)
+ [ValidateSet('directional-b-words','directional-b-ground','directional-b-transition','directional-b-receipt','directional-b-receipt-route','directional-b-receipt-store','directional-b-priority')][string]$Group='directional-b-words', [switch]$GroundHooks, [switch]$TransitionHooks, [switch]$ReceiptHooks, [switch]$PriorityTest)
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $taskExe = Join-Path $taskRoot 'analysis\movement-progression-probe\bizhawk-2.11\EmuHawk.exe'
 $taskLua = Join-Path $taskRoot 'tools\probe_issd_directional_b_ball.lua'
 $taskRom = Join-Path $taskRoot 'International Superstar Soccer Deluxe\International Superstar Soccer Deluxe (USA).sfc'
+if ($PriorityTest -and (-not $ReceiptHooks -or $Group -ne 'directional-b-priority' -or $Directions.Count -ne 1 -or $Directions[0] -ne 'Left')) { throw 'Teste sintético exige captura isolada Left com ReceiptHooks.' }
+if ($PriorityTest) { $env:ISSD_RECEIPT_PRIORITY_TEST = '1' } else { Remove-Item Env:ISSD_RECEIPT_PRIORITY_TEST -ErrorAction SilentlyContinue }
 foreach ($taskDirection in $Directions) {
  $taskOutput = Join-Path $taskRoot "analysis\$Group\$taskDirection"
  New-Item -ItemType Directory -Force -Path $taskOutput | Out-Null
