@@ -1,0 +1,150 @@
+{
+  "schema": "issd-directional-b-ball-words-audit/v1",
+  "declared_state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "action_words_sha256": "b016fae275a92f292df5bd03380984c88176376727c7d53440d4c8d68aee68aa",
+  "neutral_words_sha256": "07d0c8c170aaf88333e339d52185115e93f773d9378a9dfeee0eaa20c40ad2f9",
+  "action_replay_sha256": "04d442893ecb1eaa759b5fb38ed6f12d9290fb74d0d9e2ad5ee9af1f95118eda",
+  "neutral_replay_sha256": "117de05b85d2f08b086e96f8de72a1a5005ec999c7046b323cea0092c829be96",
+  "matching_pre_input_frames": 480,
+  "paired_replay_baseline_samples": 245,
+  "controller": 2,
+  "input": "B+Right",
+  "actor": 6400,
+  "release_frame": 4281,
+  "release_velocity_16_16": {
+    "vx": 493824,
+    "vy": 86784,
+    "vz": -90112
+  },
+  "release_height_16_16": -90112,
+  "gravity_fraction_word": 8192,
+  "free_flight_frames": 14,
+  "last_free_flight_frame": 4294,
+  "free_flight": [
+    {
+      "frame": 4281,
+      "z": -90112,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -90112,
+      "gravity": 8192
+    },
+    {
+      "frame": 4282,
+      "z": -172032,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -81920,
+      "gravity": 8192
+    },
+    {
+      "frame": 4283,
+      "z": -245760,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -73728,
+      "gravity": 8192
+    },
+    {
+      "frame": 4284,
+      "z": -311296,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -65536,
+      "gravity": 8192
+    },
+    {
+      "frame": 4285,
+      "z": -368640,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -57344,
+      "gravity": 8192
+    },
+    {
+      "frame": 4286,
+      "z": -417792,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -49152,
+      "gravity": 8192
+    },
+    {
+      "frame": 4287,
+      "z": -458752,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -40960,
+      "gravity": 8192
+    },
+    {
+      "frame": 4288,
+      "z": -491520,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -32768,
+      "gravity": 8192
+    },
+    {
+      "frame": 4289,
+      "z": -516096,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -24576,
+      "gravity": 8192
+    },
+    {
+      "frame": 4290,
+      "z": -532480,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -16384,
+      "gravity": 8192
+    },
+    {
+      "frame": 4291,
+      "z": -540672,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": -8192,
+      "gravity": 8192
+    },
+    {
+      "frame": 4292,
+      "z": -540672,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": 0,
+      "gravity": 8192
+    },
+    {
+      "frame": 4293,
+      "z": -532480,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": 8192,
+      "gravity": 8192
+    },
+    {
+      "frame": 4294,
+      "z": -516096,
+      "vx": 493824,
+      "vy": 86784,
+      "vz": 16384,
+      "gravity": 8192
+    }
+  ],
+  "following_frame": {
+    "frame": 4295,
+    "ball_type": 0,
+    "link_a6": 4608
+  },
+  "limitations": [
+    "One actor, one state and one controller direction; the configured meaning of B is not proven.",
+    "Velocity is sampled at frame end, not at the instruction that initializes it.",
+    "The traced horizontal velocities are native 16.16 words; camera/world translations and browser scale are not resolved.",
+    "The next frame has a new ball link; its cause is not established by this trace.",
+    "No free landing, bounce, friction, shot strength, receiver selection or general pass rules are established.",
+    "Baseline equality covers recorded fields only; original ROM and raw traces remain local."
+  ]
+}
