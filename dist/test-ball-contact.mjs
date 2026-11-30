@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { nativeCommonContact, browserContact, closestContactPlayer, pickupPlayer, collectAirborneThrow, X_NATIVE_PER_WORLD } from './ball-contact.mjs';
+import { nativeCommonContact, browserContact, closestContactPlayer, pickupPlayer, collectAirborneThrow, X_NATIVE_PER_WORLD, Y_NATIVE_PER_WORLD } from './ball-contact.mjs';
 
 const replay = JSON.parse(readFileSync(new URL('../docs/issd-ball-contact-geometry-observation.json', import.meta.url)));
 let checked = 0;
@@ -31,6 +31,12 @@ assert.equal(browserContact(invalidNearest,ball),false);
 assert.equal(browserContact(eligible,ball),true);
 assert.equal(closestContactPlayer([invalidNearest,eligible],ball),eligible);
 assert.equal(closestContactPlayer([],ball),null);
+// Current browser policy chooses the nearest eligible player regardless of
+// list order. The ROM probes have not established a general replacement rule.
+const nearer={x:100+7/X_NATIVE_PER_WORLD,y:100+2/Y_NATIVE_PER_WORLD};
+const farther={x:100+10/X_NATIVE_PER_WORLD,y:100+7/Y_NATIVE_PER_WORLD};
+assert.equal(closestContactPlayer([farther,nearer],ball),nearer);
+assert.equal(closestContactPlayer([nearer,farther],ball),nearer);
 const sender={x:100,y:100,team:0}, opponent={x:102,y:100,team:1};
 assert.equal(pickupPlayer([sender,opponent],ball,0,0),opponent);
 assert.equal(pickupPlayer([sender],ball,0,260),null);

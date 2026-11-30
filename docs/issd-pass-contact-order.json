@@ -1,0 +1,517 @@
+{
+  "schema": "issd-pass-contact-order/v1",
+  "state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "cases": {
+    "Left": {
+      "words_sha256": "eb6fe0ea6013321fdb2fa93b83f5dcd331bcbec175e1dea6a0d39b4a68a0bb68",
+      "hooks_sha256": "df4a9ecad75d4eb0c1011ab068f13e6a275eda88cfbcf8e114a17ec71eb38b44",
+      "frames": [
+        {
+          "frame": 4283,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 12
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 12
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 12
+            }
+          ]
+        },
+        {
+          "frame": 4284,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 12
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 12
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 12
+            }
+          ]
+        },
+        {
+          "frame": 4285,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 12
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 12
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 12
+            }
+          ]
+        },
+        {
+          "frame": 4286,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 12
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 12
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 12
+            }
+          ]
+        }
+      ]
+    },
+    "Right": {
+      "words_sha256": "b016fae275a92f292df5bd03380984c88176376727c7d53440d4c8d68aee68aa",
+      "hooks_sha256": "4ba1f08aa04f0b63636cb3d5b1f1537676cce3afae4e7124cd46f7f2dd0f0642",
+      "frames": [
+        {
+          "frame": 4282,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4283,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4284,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4285,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4286,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4287,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4288,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4289,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4290,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 4352,
+              "team": 3584,
+              "actor_68": 1,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4291,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 4352,
+              "team": 3584,
+              "actor_68": 1,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4292,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 4352,
+              "team": 3584,
+              "actor_68": 1,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4293,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 3584,
+              "team": 3328,
+              "actor_68": 9,
+              "ball_type": 2
+            },
+            {
+              "actor": 4352,
+              "team": 3584,
+              "actor_68": 1,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            },
+            {
+              "actor": 4864,
+              "team": 3584,
+              "actor_68": 3,
+              "ball_type": 2
+            }
+          ]
+        },
+        {
+          "frame": 4294,
+          "gate_calls": [
+            {
+              "actor": 3840,
+              "team": 3328,
+              "actor_68": 10,
+              "ball_type": 2
+            },
+            {
+              "actor": 4352,
+              "team": 3584,
+              "actor_68": 1,
+              "ball_type": 2
+            },
+            {
+              "actor": 4608,
+              "team": 3584,
+              "actor_68": 2,
+              "ball_type": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "right_repeating_observed_window": {
+    "first_frame": 4282,
+    "last_frame": 4289,
+    "period_in_recorded_calls": 4
+  },
+  "limitations": [
+    "One saved state, weather and actor configuration; these are contact gate calls, not a complete actor update trace.",
+    "An actor absent from a frame may have updated without calling this gate; no global scheduler or cause is proven.",
+    "The repeated four-frame pattern is observed only for the specified eight-frame window.",
+    "Gate call order alone does not prove priority when multiple players simultaneously meet every possession condition.",
+    "Original ROM and raw captures remain local."
+  ]
+}
