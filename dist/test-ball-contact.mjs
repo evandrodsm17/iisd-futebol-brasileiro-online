@@ -12,6 +12,15 @@ for (const result of replay.results) {
   checked++;
 }
 assert.ok(checked >= 25, 'Expected observed common-branch returns');
+// Compare the same native gate with the two instrumented pass outcomes; this
+// verifies geometry only, not the later possession decision or browser scale.
+const passGates=JSON.parse(readFileSync(new URL('../docs/issd-pass-receipt-gate.json',import.meta.url)));
+for(const observed of Object.values(passGates.cases)){
+  const e=observed.gate_before_link;
+  assert.ok(e.actor_68!==0);
+  assert.equal(nativeCommonContact({x:e.actor_x,y:e.actor_y,z:e.actor_z},
+    {x:e.ball_x,y:e.ball_y,z:e.ball_z}),e.carry===0);
+}
 assert.equal(nativeCommonContact({x:158,y:119,z:0},{x:160,y:121,z:0xfff9}),true);
 assert.equal(nativeCommonContact({x:158,y:119,z:0},{x:160,y:121,z:0xffe8}),false);
 assert.equal(browserContact({x:100,y:100},{x:100,y:100,z:0}),true);

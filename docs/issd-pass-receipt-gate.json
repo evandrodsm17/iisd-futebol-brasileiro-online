@@ -1,0 +1,72 @@
+{
+  "schema": "issd-pass-receipt-gate/v1",
+  "state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "cases": {
+    "Left": {
+      "words_sha256": "eb6fe0ea6013321fdb2fa93b83f5dcd331bcbec175e1dea6a0d39b4a68a0bb68",
+      "hooks_sha256": "74f80a0a0caf1edb69dc467c8e8d905c9e2f498f29d920664be9872bd3c73d6e",
+      "link_frame_end": 4287,
+      "target_actor": 3584,
+      "gate_before_link": {
+        "type": "exec",
+        "frame": 4286,
+        "site": "84E8E4",
+        "pc": 8710372,
+        "pb": 0,
+        "d": 3584,
+        "a": 65521,
+        "x": 9089,
+        "y": 62,
+        "carry": 0,
+        "link_a6": 0,
+        "ball_type": 12,
+        "ball_x": 162,
+        "ball_y": 133,
+        "ball_z": 65531,
+        "actor_x": 154,
+        "actor_y": 127,
+        "actor_z": 0,
+        "actor_team": 3328,
+        "actor_68": 9
+      },
+      "memory_write_callbacks_observed": 0
+    },
+    "Right": {
+      "words_sha256": "b016fae275a92f292df5bd03380984c88176376727c7d53440d4c8d68aee68aa",
+      "hooks_sha256": "3c905113c3e629d3eef535e283aebef9f4ce1a34f1fc0c004d05ab0bfc5b6ac4",
+      "link_frame_end": 4295,
+      "target_actor": 4608,
+      "gate_before_link": {
+        "type": "exec",
+        "frame": 4294,
+        "site": "84E8E4",
+        "pc": 8710372,
+        "pb": 0,
+        "d": 4608,
+        "a": 65529,
+        "x": 9089,
+        "y": 2,
+        "carry": 0,
+        "link_a6": 0,
+        "ball_type": 2,
+        "ball_x": 172,
+        "ball_y": 136,
+        "ball_z": 65528,
+        "actor_x": 179,
+        "actor_y": 138,
+        "actor_z": 0,
+        "actor_team": 3584,
+        "actor_68": 2
+      },
+      "memory_write_callbacks_observed": 0
+    }
+  },
+  "limitations": [
+    "Two input directions from one saved state, player, weather and control configuration.",
+    "The accepted gate and following link are correlated; no instruction writing the link was captured.",
+    "System Bus write callbacks did not fire, so these captures cannot identify the link writer.",
+    "Carry clear at the end of the common gate is not proof that this gate alone causes possession.",
+    "Browser coordinate scale, airborne pass physics and general receiver ordering remain unvalidated.",
+    "ROM and raw captures remain local."
+  ]
+}

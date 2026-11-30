@@ -8,6 +8,24 @@ local hooksPath=os.getenv('ISSD_BALL_HOOKS_OUTPUT')
 local hooks=hooksPath and assert(io.open(hooksPath,'w')) or nil
 local transitionPath=os.getenv('ISSD_BALL_TRANSITION_OUTPUT')
 local transitions=transitionPath and assert(io.open(transitionPath,'w')) or nil
+local receiptPath=os.getenv('ISSD_BALL_RECEIPT_OUTPUT')
+local receipt=receiptPath and assert(io.open(receiptPath,'w')) or nil
+if receipt then
+ local function reg(name)local ok,v=pcall(emu.getregister,name);return ok and type(v)=='number' and v or -1 end
+ receipt:write('{"type":"session_start","schema":"issd-directional-b-receipt-hooks/v1"}\n')
+ local function record(kind,site)
+  local frame=emu.framecount();if frame<4275 or frame>4320 then return end
+  local d=reg('D');local valid=d>=0x500 and d<=0x1a00 and d%0x100==0
+  receipt:write(string.format('{"type":"%s","frame":%d,"site":"%s","pc":%d,"pb":%d,"d":%d,"a":%d,"x":%d,"y":%d,"carry":%d,"link_a6":%d,"ball_type":%d,"ball_x":%d,"ball_y":%d,"ball_z":%d,"actor_x":%d,"actor_y":%d,"actor_z":%d,"actor_team":%d,"actor_68":%d}\n',
+   kind,frame,site,reg('PC'),reg('PB'),d,reg('A'),reg('X'),reg('Y'),reg('Flag C'),u(0xa6),u(0x430),u(0x408),u(0x40c),u(0x410),valid and u(d+8) or 0,valid and u(d+12) or 0,valid and u(d+16) or 0,valid and u(d+0x9a) or 0,valid and u(d+0x68) or 0))
+ end
+ for _,pair in ipairs({{0x84e8b0,'84E8B0'},{0x84e8bd,'84E8BD'},{0x84e8e4,'84E8E4'},{0x84e8e7,'84E8E7'},{0x84e8e9,'84E8E9'},{0x84e902,'84E902'},{0x84e91e,'84E91E'},{0x85f11a,'85F11A'},{0x85f192,'85F192'},{0x85f195,'85F195'}}) do
+  local address,name=pair[1],pair[2];assert(event.onmemoryexecute(function()record('exec',name)end,address,'issd-receipt-'..name))
+ end
+ for _,pair in ipairs({{0x00a6,'a6-low'},{0x7e00a6,'a6-wram-low'}}) do
+  local address,name=pair[1],pair[2];assert(event.onmemorywrite(function()record('write',name)end,address,'issd-receipt-'..name,'System Bus'))
+ end
+end
 if transitions then
  transitions:write('{"type":"session_start","schema":"issd-directional-b-transition-hooks/v1"}\n')
  for _,pair in ipairs({{0x83882a,'83882A'},{0x838863,'838863'},{0x838866,'838866'},{0x838883,'838883'},{0x838941,'838941'},{0x83956e,'83956E'},{0x839240,'839240'},{0x83927b,'83927B'}}) do
@@ -41,4 +59,5 @@ dofile(assert(os.getenv('ISSD_AUTO_PROBE_SCRIPT')))
 out:write('{"type":"session_end"}\n');out:close()
 if hooks then hooks:write('{"type":"session_end"}\n');hooks:close() end
 if transitions then transitions:write('{"type":"session_end"}\n');transitions:close() end
+if receipt then receipt:write('{"type":"session_end"}\n');receipt:close() end
 client.exit()
