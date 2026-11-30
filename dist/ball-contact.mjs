@@ -49,9 +49,10 @@ export function closestContactPlayer(players, ball) {
 // opposing player who reaches a loose grounded ball during that window.
 export function pickupPlayer(players, ball, lastTouchTeam, elapsedMs, previous = null, beforeTime = 1, contactInfo = null) {
   if (!Number.isFinite(elapsedMs) && elapsedMs !== Infinity) return null;
-  const knownKeeperThrow = ball.actionKind === 'keeper_throw' && ball.keeperThrower && ball.keeperThrower.team === lastTouchTeam;
-  const candidates = elapsedMs > 260 ? players : knownKeeperThrow
-    ? players.filter(player => player !== ball.keeperThrower)
+  const sender = ball.actionKind === 'keeper_throw' ? ball.keeperThrower : ball.passRolling ? ball.passSender : null;
+  const knownSender = sender && sender.team === lastTouchTeam;
+  const candidates = elapsedMs > 260 ? players : knownSender
+    ? players.filter(player => player !== sender)
     : players.filter(player => player.team !== lastTouchTeam);
   if (previous && [previous.x,previous.y,previous.z,ball.x,ball.y,ball.z].every(Number.isFinite) && previous.z < 0 && ball.z < 0) {
     const swept = sweptAirborneContact(candidates, previous, ball, beforeTime);
@@ -93,7 +94,7 @@ function sweptAirborneContact(players, previous, ball, beforeTime) {
 // Ball position and velocity retain the existing grounded-contact behavior.
 export function applyGroundPickup(ball, receiver) {
   if (!receiver) return false;
-  Object.assign(ball, {owner:receiver, keeperThrower:null, actionKind:null, passRolling:false});
+  Object.assign(ball, {owner:receiver, keeperThrower:null, passSender:null, actionKind:null, passRolling:false});
   return true;
 }
 

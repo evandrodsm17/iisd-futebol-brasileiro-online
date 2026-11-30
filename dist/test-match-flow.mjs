@@ -11,6 +11,7 @@ import {screenDirectionForVector} from './action-visual.mjs';
 import {PASS_FRICTION,planGroundPass} from './pass-model.mjs';
 import {planCpuShotVertical,advanceShotAirborne} from './shot-model.mjs';
 import {releaseHeldGoalkeeperPass} from './goalkeeper-model.mjs';
+import {isFallen} from './tackle-reaction.mjs';
 import {advanceOnlineBall} from './online-ball.mjs';
 const field={x:0,y:0,w:200,h:100,goalH:40},keeper={team:0,x:10,y:50,roster:{position:'GK'}},defender={team:0,x:70,y:30,roster:{position:'DF'}},rival={team:1,x:120,y:50,roster:{position:'FW'}};
 const roster=[{name:'Defensor',position:'DF'},{name:'Goleiro titular',position:'GK'},{name:'Goleiro reserva',position:'GK'},...Array.from({length:10},(_,i)=>({name:`Linha ${i}`,position:'MF'}))];
@@ -135,6 +136,12 @@ assert.equal(onlineRestart.selected,onlineRestart.keeper);assert.equal(onlineRes
 assert.equal(onlineRestart.ball.keeperHeld,false,'tiro de meta não é posse protegida nas mãos');
 assert.equal(onlineRestart.ball.keeperThrower,null,'reinício limpa o lançador anterior');
 assert.equal(onlineRestart.previous.vx,0);assert.equal(onlineRestart.previous.vy,0,'restart stops the outgoing online actor');
+const foulAction=source.match(/^function applySlideFoul\(result\) \{.*\}$/m);assert.ok(foulAction);
+for(const team of [0,1])for(const online of [false,true])for(const enabled of [false,true]){
+ const result=vm.runInNewContext(`(()=>{const victim={team,x:100,y:50,fallUntil:40,roster:{position:'MF'}},kicker={team,x:110,y:50,roster:{position:'MF'}},opponent={team:1-team,x:90,y:50,roster:{position:'MF'}},players=[victim,kicker,opponent],ball={},toast={textContent:'',classList:{add(){},remove(){}}},humanAssignments=new Map([[team,victim]]),simulationTick=20,selectedMatchSettings={fouls:enabled?0:1};let controlled=victim,trackedOwner,lastTouchTeam,resetAt=0;const simulationNow=()=>1000;${match[0]};${foulAction[0]};const marked=applySlideFoul({kind:'player',victim,team});return {marked,ball,victim,kicker,toast,resetAt};})()`,{team,online,enabled,field:{x:0,y:0,w:200,h:100},planRestart,ballFootTarget,beginThrowIn,isFallen,teamDefendsLeft,snapCameraToBall:()=>{},onlineTest:online?{}:null,Object,Map,setTimeout:()=>{}});
+ if(enabled||online){assert.equal(result.marked,true);assert.equal(result.ball.owner,result.kicker);assert.equal(result.victim.fallUntil,40);assert.equal(result.toast.textContent,'FALTA');assert.equal(result.resetAt,1500);}
+ else assert.equal(result.marked,false,'faltas desativadas não geram cobrança');
+}
 for(const kind of ['TIRO DE META','ESCANTEIO','LATERAL'])for(const online of [false,true])for(const previousAction of ['shot','keeper_throw','throw_in',null]){
  const result=vm.runInNewContext(`(()=>{const field={x:0,y:0,w:200,h:100},receiver={team:1,x:180,y:50,roster:{position:kind==='TIRO DE META'?'GK':'MF'}},players=[receiver],humanAssignments=new Map([[1,receiver]]),ball={actionKind:previousAction,passRolling:true,keeperHeld:true,keeperThrower:receiver},toast={classList:{add(){},remove(){}}};let controlled=null,trackedOwner,lastTouchTeam;${match[0]};restart(kind,135,50,1);return {ball,receiver};})()`,{kind,online,previousAction,planRestart,ballFootTarget,beginThrowIn,snapCameraToBall:()=>{},onlineTest:online?{lastFieldEvent:null}:null,document:{querySelector:()=>({hidden:false})},Object,setTimeout:()=>{}});
  assert.equal(result.ball.owner,result.receiver);assert.equal(result.ball.actionKind,null,`${kind}: ação anterior limpa`);
@@ -172,8 +179,10 @@ assert.ok(heldPass.vx>0);assert.equal(heldPass.vy,0,'a reposição usa a direç�
 const cpuPass=vm.runInNewContext(`(()=>{const actor={team:1,x:300,y:100,facingDirection:6},ball={owner:actor,x:300,y:100,z:0};let lastTouchTeam,lastKick,visual;const simulationNow=()=>2000,startActionVisual=(p,kind,direction)=>{visual={kind,direction}};${launchPass[0]};const plan=planGroundPass(ball,{x:-1,y:0},{x:200,y:100});launchPass(actor,plan.direction,plan.speed);return {ball,lastTouchTeam,lastKick,visual};})()`,{Math,screenDirectionForVector,planGroundPass,worldToScreenVector:(_p,x,y)=>({x,y})});
 assert.equal(cpuPass.ball.owner,null);assert.equal(cpuPass.lastTouchTeam,1);assert.equal(cpuPass.lastKick,2000);assert.equal(cpuPass.visual.kind,'pass');assert.equal(cpuPass.visual.direction,6);
 let acquired=null;
-for(let i=0;i<100&&!acquired;i++){cpuPass.ball.x+=cpuPass.ball.vx;cpuPass.ball.y+=cpuPass.ball.vy;const speed=Math.hypot(cpuPass.ball.vx,cpuPass.ball.vy),next=Math.max(0,speed-PASS_FRICTION);if(speed){cpuPass.ball.vx*=next/speed;cpuPass.ball.vy*=next/speed;}acquired=pickupPlayer([passer,forward,humanPlayer],cpuPass.ball,1,(i+1)*1000/60);}
+for(let i=0;i<100&&!acquired;i++){cpuPass.ball.x+=cpuPass.ball.vx;cpuPass.ball.y+=cpuPass.ball.vy;const speed=Math.hypot(cpuPass.ball.vx,cpuPass.ball.vy),next=Math.max(0,speed-PASS_FRICTION);if(speed){cpuPass.ball.vx*=next/speed;cpuPass.ball.vy*=next/speed;}acquired=pickupPlayer([cpuPass.ball.passSender,forward,humanPlayer],cpuPass.ball,1,(i+1)*1000/60);}
 assert.equal(cpuPass.ball.z,0);assert.equal(acquired,forward,'passe da CPU chega ao companheiro com a física provisória');
+const shortGround=vm.runInNewContext(`(()=>{const actor={team:0,x:100,y:50},teammate={team:0,x:106,y:50},ball={owner:actor,x:102,y:50,z:0};let lastTouchTeam,lastKick;const simulationNow=()=>1000,startActionVisual=()=>{};${launchPass[0]};launchPass(actor,{x:1,y:0},1);return {actor,teammate,ball};})()`,{screenDirectionForVector,worldToScreenVector:(_p,x,y)=>({x,y})});
+assert.equal(pickupPlayer([shortGround.actor,shortGround.teammate],shortGround.ball,0,50),shortGround.teammate,'passe curto local não bloqueia o companheiro');
 const scenario=vm.runInNewContext(`(()=>{let players=[{team:0,x:15,y:50,roster:{position:'GK'}},{team:0,x:80,y:30,roster:{position:'MF'}},{team:1,x:100,y:50}],field={x:0,y:0,w:200,h:100},controlled=players[0],humanAssignments=new Map([[0,controlled]]),ball={},lastTouchTeam=1,trackedOwner=null,toast={textContent:'',classList:{add(){},remove(){}}};${match[0]};restart('LATERAL',60,12,0);return {players,controlled,ball,lastTouchTeam};})()`,{planRestart,ballFootTarget,beginThrowIn,snapCameraToBall:()=>{},onlineTest:null,Object,setTimeout:()=>{}});
 assert.equal(scenario.controlled,scenario.players[1]);assert.equal(scenario.ball.owner,scenario.controlled);
 assert.equal(scenario.ball.z,-22);assert.equal(scenario.controlled.facingDirection,4);assert.ok(scenario.ball.y>=0);assert.equal(scenario.lastTouchTeam,0);

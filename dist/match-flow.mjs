@@ -36,7 +36,7 @@ export function chooseControlledNearBall(players,team,ball,tick){
  return selected;
 }
 export function planRestart(players,team,kind,x,y,field){
- if(!Array.isArray(players)||![0,1].includes(team)||!['LATERAL','ESCANTEIO','TIRO DE META'].includes(kind)||![x,y,field.x,field.y,field.w,field.h].every(Number.isFinite))throw new RangeError('Reposição inválida');
+ if(!Array.isArray(players)||![0,1].includes(team)||!['LATERAL','ESCANTEIO','TIRO DE META','FALTA'].includes(kind)||![x,y,field.x,field.y,field.w,field.h].every(Number.isFinite))throw new RangeError('Reposição inválida');
  const candidates=players.filter(p=>p.team===team);
  if(!candidates.length)throw new RangeError('Equipe sem jogadores');
  const keeper=p=>p.roster?.position==='GK'||p.formationRole==='GK';
@@ -45,7 +45,7 @@ export function planRestart(players,team,kind,x,y,field){
  let receiver=pool[0],distance=Infinity;
  for(const player of pool){const d=(player.x-x)**2+(player.y-y)**2;if(d<distance){distance=d;receiver=player;}}
  const left=x<field.x+field.w/2,top=y<field.y+field.h/2;
- const direction=kind==='LATERAL'?(top?4:0):kind==='TIRO DE META'?(left?2:6):(top?(left?3:5):(left?1:7));
+ const direction=kind==='LATERAL'?(top?4:0):kind==='FALTA'?(teamDefendsLeft(team,field)?2:6):kind==='TIRO DE META'?(left?2:6):(top?(left?3:5):(left?1:7));
  return {receiver,direction};
 }
 

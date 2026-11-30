@@ -68,7 +68,7 @@ export function settleHeldGoalkeeperBall(ball){
 // goalkeeper release scaling, hand position and animation remain unverified.
 export function releaseHeldGoalkeeperPass(ball,actor,direction,speed){
  if(ball?.keeperHeld!==true||ball.owner!==actor||![direction?.x,direction?.y,speed].every(Number.isFinite)||speed<0)throw new RangeError('Invalid goalkeeper release');
- Object.assign(ball,{owner:null,keeperHeld:false,keeperThrower:actor,z:0,vx:direction.x*speed,vy:direction.y*speed,
+ Object.assign(ball,{owner:null,keeperHeld:false,keeperThrower:actor,passSender:null,z:0,vx:direction.x*speed,vy:direction.y*speed,
   vz:BROWSER_THROW_PASS_FLIGHT.vz,gravity:BROWSER_THROW_PASS_FLIGHT.gravity,passRolling:false,actionKind:'keeper_throw'});
 }
 

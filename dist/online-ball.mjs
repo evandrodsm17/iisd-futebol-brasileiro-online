@@ -8,7 +8,7 @@ import {settleHeldGoalkeeperBall,slowKeeperThrowOnBounce} from './goalkeeper-mod
 // Uses the existing provisional browser model; not a recovered ROM routine.
 export function advanceOnlineBall(ball,humanPlayers,frames,lastTouchTeam,elapsedSinceKick,onAirborneReception,field,onShotPath){
  if(ball.owner){
-  ball.keeperThrower=null;
+  ball.keeperThrower=null;ball.passSender=null;
   ball.passRolling=false;ball.actionKind=null;
   lastTouchTeam=ball.owner.team;
   if(!settleHeldGoalkeeperBall(ball)){

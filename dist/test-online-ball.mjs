@@ -62,6 +62,17 @@ test('rolling passes use the local pass friction and respect pickup delay',()=>{
  advanceOnlineBall(ball,[player],1,0,300);assert.equal(ball.passRolling,false);
 });
 
+test('a short ground pass can reach a teammate immediately without rebounding to the passer',()=>{
+ for(const team of [0,1]){
+  const passer={team,x:100,y:100},teammate={team,x:105,y:100},opponent={team:1-team,x:104,y:100};
+  const makeBall=()=>({x:102,y:100,z:0,vx:1,vy:0,vz:0,owner:null,passRolling:true,passSender:passer});
+  const pass=makeBall();advanceOnlineBall(pass,[passer,teammate],1,team,50);
+  assert.equal(pass.owner,teammate);assert.equal(pass.passSender,null);assert.equal(pass.passRolling,false);
+  const alone=makeBall();advanceOnlineBall(alone,[passer],1,team,50);assert.equal(alone.owner,null);
+  const interception=makeBall();advanceOnlineBall(interception,[passer,opponent],1,team,50);assert.equal(interception.owner,opponent);
+ }
+});
+
 test('dispatches goals and all restart types using the existing field rules',()=>{
  const field={x:0,y:0,w:200,h:100,goalH:40},calls=[];
  const handlers={goal:team=>calls.push(['goal',team]),restart:(kind,x,y,team)=>calls.push([kind,team])};
