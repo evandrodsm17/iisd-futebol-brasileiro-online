@@ -1,0 +1,3270 @@
+{
+  "schema": "issd-directional-b-ball-directions-audit/v1",
+  "state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "neutral_words_sha256": "07d0c8c170aaf88333e339d52185115e93f773d9378a9dfeee0eaa20c40ad2f9",
+  "neutral_replay_sha256": "117de05b85d2f08b086e96f8de72a1a5005ec999c7046b323cea0092c829be96",
+  "cases": {
+    "Up": {
+      "baseline_frames": 480,
+      "action_words_sha256": "aea85e7f15dbe193133f01b9ede0948558e7535bbd30aeba52df08c258120c1f",
+      "action_replay_sha256": "cd37fad9cd310acfe53781b667207ffe4a2646737f99763ff5b2bfef392ad1af",
+      "release_frame": 4281,
+      "ball_type": 2,
+      "release_velocity_16_16": {
+        "vx": -39680,
+        "vy": -236544,
+        "vz": -90112
+      },
+      "release_height_16_16": -90112,
+      "samples": 31,
+      "impact_count": 1,
+      "transitions": [
+        {
+          "frame": 4282,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -90112
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -81920
+          },
+          "before_z": -90112,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4283,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -81920
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -73728
+          },
+          "before_z": -172032,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4284,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -73728
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -65536
+          },
+          "before_z": -245760,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4285,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -65536
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -57344
+          },
+          "before_z": -311296,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4286,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -57344
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -49152
+          },
+          "before_z": -368640,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4287,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -40960
+          },
+          "before_z": -417792,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4288,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -32768
+          },
+          "before_z": -458752,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4289,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -24576
+          },
+          "before_z": -491520,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4290,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -16384
+          },
+          "before_z": -516096,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4291,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -8192
+          },
+          "before_z": -532480,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4292,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 0
+          },
+          "before_z": -540672,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4293,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 8192
+          },
+          "before_z": -540672,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4294,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 16384
+          },
+          "before_z": -532480,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4295,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 16384
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 24576
+          },
+          "before_z": -516096,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4296,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 24576
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 32768
+          },
+          "before_z": -491520,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4297,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 32768
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 40960
+          },
+          "before_z": -458752,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4298,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 40960
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 49152
+          },
+          "before_z": -417792,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4299,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 49152
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 57344
+          },
+          "before_z": -368640,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4300,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 57344
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 65536
+          },
+          "before_z": -311296,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4301,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 65536
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 73728
+          },
+          "before_z": -245760,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4302,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 73728
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 81920
+          },
+          "before_z": -172032,
+          "after_z": -90112,
+          "gravity": 8192
+        },
+        {
+          "frame": 4303,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 81920
+          },
+          "after_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 90112
+          },
+          "before_z": -90112,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4304,
+          "kind": "impact",
+          "before_velocity": {
+            "vx": -39680,
+            "vy": -236544,
+            "vz": 90112
+          },
+          "after_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -49152
+          },
+          "before_z": 0,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4305,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -40960
+          },
+          "before_z": 0,
+          "after_z": -40960,
+          "gravity": 8192
+        },
+        {
+          "frame": 4306,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -32768
+          },
+          "before_z": -40960,
+          "after_z": -73728,
+          "gravity": 8192
+        },
+        {
+          "frame": 4307,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -24576
+          },
+          "before_z": -73728,
+          "after_z": -98304,
+          "gravity": 8192
+        },
+        {
+          "frame": 4308,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -16384
+          },
+          "before_z": -98304,
+          "after_z": -114688,
+          "gravity": 8192
+        },
+        {
+          "frame": 4309,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -8192
+          },
+          "before_z": -114688,
+          "after_z": -122880,
+          "gravity": 8192
+        },
+        {
+          "frame": 4310,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": 0
+          },
+          "before_z": -122880,
+          "after_z": -122880,
+          "gravity": 8192
+        },
+        {
+          "frame": 4311,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": -29760,
+            "vy": -177408,
+            "vz": 8192
+          },
+          "before_z": -122880,
+          "after_z": -114688,
+          "gravity": 8192
+        }
+      ],
+      "following_frame": {
+        "frame": 4312,
+        "ball_type": 0,
+        "link_a6": 4864
+      }
+    },
+    "UpRight": {
+      "baseline_frames": 480,
+      "action_words_sha256": "365772428545cc11662b0097b894d28f9495821e8b96a6810ac0f7c79bf1816a",
+      "action_replay_sha256": "e77ff88dad371185f1c6ce0b030674578b1a0c3d7ba4edc0c169081446c545e3",
+      "release_frame": 4281,
+      "ball_type": 2,
+      "release_velocity_16_16": {
+        "vx": 228125,
+        "vy": -228125,
+        "vz": -90112
+      },
+      "release_height_16_16": -90112,
+      "samples": 44,
+      "impact_count": 2,
+      "transitions": [
+        {
+          "frame": 4282,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -90112
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -81920
+          },
+          "before_z": -90112,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4283,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -81920
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -73728
+          },
+          "before_z": -172032,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4284,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -73728
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -65536
+          },
+          "before_z": -245760,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4285,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -65536
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -57344
+          },
+          "before_z": -311296,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4286,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -57344
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -49152
+          },
+          "before_z": -368640,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4287,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -40960
+          },
+          "before_z": -417792,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4288,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -32768
+          },
+          "before_z": -458752,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4289,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -24576
+          },
+          "before_z": -491520,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4290,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -16384
+          },
+          "before_z": -516096,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4291,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -8192
+          },
+          "before_z": -532480,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4292,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 0
+          },
+          "before_z": -540672,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4293,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 8192
+          },
+          "before_z": -540672,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4294,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 16384
+          },
+          "before_z": -532480,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4295,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 16384
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 24576
+          },
+          "before_z": -516096,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4296,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 24576
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 32768
+          },
+          "before_z": -491520,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4297,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 32768
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 40960
+          },
+          "before_z": -458752,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4298,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 40960
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 49152
+          },
+          "before_z": -417792,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4299,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 49152
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 57344
+          },
+          "before_z": -368640,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4300,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 57344
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 65536
+          },
+          "before_z": -311296,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4301,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 65536
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 73728
+          },
+          "before_z": -245760,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4302,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 73728
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 81920
+          },
+          "before_z": -172032,
+          "after_z": -90112,
+          "gravity": 8192
+        },
+        {
+          "frame": 4303,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 81920
+          },
+          "after_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 90112
+          },
+          "before_z": -90112,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4304,
+          "kind": "impact",
+          "before_velocity": {
+            "vx": 228125,
+            "vy": -228125,
+            "vz": 90112
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -49152
+          },
+          "before_z": 0,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4305,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -40960
+          },
+          "before_z": 0,
+          "after_z": -40960,
+          "gravity": 8192
+        },
+        {
+          "frame": 4306,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -32768
+          },
+          "before_z": -40960,
+          "after_z": -73728,
+          "gravity": 8192
+        },
+        {
+          "frame": 4307,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -24576
+          },
+          "before_z": -73728,
+          "after_z": -98304,
+          "gravity": 8192
+        },
+        {
+          "frame": 4308,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -16384
+          },
+          "before_z": -98304,
+          "after_z": -114688,
+          "gravity": 8192
+        },
+        {
+          "frame": 4309,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -8192
+          },
+          "before_z": -114688,
+          "after_z": -122880,
+          "gravity": 8192
+        },
+        {
+          "frame": 4310,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 0
+          },
+          "before_z": -122880,
+          "after_z": -122880,
+          "gravity": 8192
+        },
+        {
+          "frame": 4311,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 8192
+          },
+          "before_z": -122880,
+          "after_z": -114688,
+          "gravity": 8192
+        },
+        {
+          "frame": 4312,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 16384
+          },
+          "before_z": -114688,
+          "after_z": -98304,
+          "gravity": 8192
+        },
+        {
+          "frame": 4313,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 16384
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 24576
+          },
+          "before_z": -98304,
+          "after_z": -73728,
+          "gravity": 8192
+        },
+        {
+          "frame": 4314,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 24576
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 32768
+          },
+          "before_z": -73728,
+          "after_z": -40960,
+          "gravity": 8192
+        },
+        {
+          "frame": 4315,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 32768
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 40960
+          },
+          "before_z": -40960,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4316,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 40960
+          },
+          "after_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 49152
+          },
+          "before_z": 0,
+          "after_z": 49152,
+          "gravity": 8192
+        },
+        {
+          "frame": 4317,
+          "kind": "impact",
+          "before_velocity": {
+            "vx": 171093,
+            "vy": -171093,
+            "vz": 49152
+          },
+          "after_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": -28672
+          },
+          "before_z": 49152,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4318,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": -28672
+          },
+          "after_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": -20480
+          },
+          "before_z": 0,
+          "after_z": -20480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4319,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": -20480
+          },
+          "after_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": -12288
+          },
+          "before_z": -20480,
+          "after_z": -32768,
+          "gravity": 8192
+        },
+        {
+          "frame": 4320,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": -12288
+          },
+          "after_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": -4096
+          },
+          "before_z": -32768,
+          "after_z": -36864,
+          "gravity": 8192
+        },
+        {
+          "frame": 4321,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": -4096
+          },
+          "after_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": 4096
+          },
+          "before_z": -36864,
+          "after_z": -32768,
+          "gravity": 8192
+        },
+        {
+          "frame": 4322,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": 4096
+          },
+          "after_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": 12288
+          },
+          "before_z": -32768,
+          "after_z": -20480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4323,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": 12288
+          },
+          "after_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": 20480
+          },
+          "before_z": -20480,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4324,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": 20480
+          },
+          "after_velocity": {
+            "vx": 128319,
+            "vy": -128319,
+            "vz": 28672
+          },
+          "before_z": 0,
+          "after_z": 28672,
+          "gravity": 8192
+        }
+      ],
+      "following_frame": {
+        "frame": 4325,
+        "ball_type": 1,
+        "link_a6": 0
+      }
+    },
+    "Right": {
+      "baseline_frames": 480,
+      "action_words_sha256": "b016fae275a92f292df5bd03380984c88176376727c7d53440d4c8d68aee68aa",
+      "action_replay_sha256": "04d442893ecb1eaa759b5fb38ed6f12d9290fb74d0d9e2ad5ee9af1f95118eda",
+      "release_frame": 4281,
+      "ball_type": 2,
+      "release_velocity_16_16": {
+        "vx": 493824,
+        "vy": 86784,
+        "vz": -90112
+      },
+      "release_height_16_16": -90112,
+      "samples": 14,
+      "impact_count": 0,
+      "transitions": [
+        {
+          "frame": 4282,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -90112
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -81920
+          },
+          "before_z": -90112,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4283,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -81920
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -73728
+          },
+          "before_z": -172032,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4284,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -73728
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -65536
+          },
+          "before_z": -245760,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4285,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -65536
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -57344
+          },
+          "before_z": -311296,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4286,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -57344
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -49152
+          },
+          "before_z": -368640,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4287,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -40960
+          },
+          "before_z": -417792,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4288,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -32768
+          },
+          "before_z": -458752,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4289,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -24576
+          },
+          "before_z": -491520,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4290,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -16384
+          },
+          "before_z": -516096,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4291,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -8192
+          },
+          "before_z": -532480,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4292,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 0
+          },
+          "before_z": -540672,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4293,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 8192
+          },
+          "before_z": -540672,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4294,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 16384
+          },
+          "before_z": -532480,
+          "after_z": -516096,
+          "gravity": 8192
+        }
+      ],
+      "following_frame": {
+        "frame": 4295,
+        "ball_type": 0,
+        "link_a6": 4608
+      }
+    },
+    "DownRight": {
+      "baseline_frames": 480,
+      "action_words_sha256": "d9653fb09ccd4d54968925869d67991a2cea1c860319e7d5200925143bb8942a",
+      "action_replay_sha256": "b6edff56015767c851a25df4f76fadc319f99b2aab748595513d4c7fe3318ff2",
+      "release_frame": 4281,
+      "ball_type": 2,
+      "release_velocity_16_16": {
+        "vx": 493824,
+        "vy": 86784,
+        "vz": -90112
+      },
+      "release_height_16_16": -90112,
+      "samples": 14,
+      "impact_count": 0,
+      "transitions": [
+        {
+          "frame": 4282,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -90112
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -81920
+          },
+          "before_z": -90112,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4283,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -81920
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -73728
+          },
+          "before_z": -172032,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4284,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -73728
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -65536
+          },
+          "before_z": -245760,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4285,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -65536
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -57344
+          },
+          "before_z": -311296,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4286,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -57344
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -49152
+          },
+          "before_z": -368640,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4287,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -40960
+          },
+          "before_z": -417792,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4288,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -32768
+          },
+          "before_z": -458752,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4289,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -24576
+          },
+          "before_z": -491520,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4290,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -16384
+          },
+          "before_z": -516096,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4291,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -8192
+          },
+          "before_z": -532480,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4292,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 0
+          },
+          "before_z": -540672,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4293,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 8192
+          },
+          "before_z": -540672,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4294,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": 493824,
+            "vy": 86784,
+            "vz": 16384
+          },
+          "before_z": -532480,
+          "after_z": -516096,
+          "gravity": 8192
+        }
+      ],
+      "following_frame": {
+        "frame": 4295,
+        "ball_type": 0,
+        "link_a6": 4608
+      }
+    },
+    "Down": {
+      "baseline_frames": 480,
+      "action_words_sha256": "ed285a47a98ed2c51527a8ef58c111ea3c9b862b9901f833d21e59dbe223aa4e",
+      "action_replay_sha256": "9ae03a6d3932a888c96229ea10d364177ad1d29fa5c8e6696bc53f75dc14467e",
+      "release_frame": 4281,
+      "ball_type": 2,
+      "release_velocity_16_16": {
+        "vx": 368640,
+        "vy": 293376,
+        "vz": -90112
+      },
+      "release_height_16_16": -90112,
+      "samples": 34,
+      "impact_count": 1,
+      "transitions": [
+        {
+          "frame": 4282,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -90112
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -81920
+          },
+          "before_z": -90112,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4283,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -81920
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -73728
+          },
+          "before_z": -172032,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4284,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -73728
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -65536
+          },
+          "before_z": -245760,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4285,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -65536
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -57344
+          },
+          "before_z": -311296,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4286,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -57344
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -49152
+          },
+          "before_z": -368640,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4287,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -40960
+          },
+          "before_z": -417792,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4288,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -32768
+          },
+          "before_z": -458752,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4289,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -24576
+          },
+          "before_z": -491520,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4290,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -16384
+          },
+          "before_z": -516096,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4291,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -8192
+          },
+          "before_z": -532480,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4292,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 0
+          },
+          "before_z": -540672,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4293,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 8192
+          },
+          "before_z": -540672,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4294,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 16384
+          },
+          "before_z": -532480,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4295,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 16384
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 24576
+          },
+          "before_z": -516096,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4296,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 24576
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 32768
+          },
+          "before_z": -491520,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4297,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 32768
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 40960
+          },
+          "before_z": -458752,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4298,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 40960
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 49152
+          },
+          "before_z": -417792,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4299,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 49152
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 57344
+          },
+          "before_z": -368640,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4300,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 57344
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 65536
+          },
+          "before_z": -311296,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4301,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 65536
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 73728
+          },
+          "before_z": -245760,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4302,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 73728
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 81920
+          },
+          "before_z": -172032,
+          "after_z": -90112,
+          "gravity": 8192
+        },
+        {
+          "frame": 4303,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 81920
+          },
+          "after_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 90112
+          },
+          "before_z": -90112,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4304,
+          "kind": "impact",
+          "before_velocity": {
+            "vx": 368640,
+            "vy": 293376,
+            "vz": 90112
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -49152
+          },
+          "before_z": 0,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4305,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -40960
+          },
+          "before_z": 0,
+          "after_z": -40960,
+          "gravity": 8192
+        },
+        {
+          "frame": 4306,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -32768
+          },
+          "before_z": -40960,
+          "after_z": -73728,
+          "gravity": 8192
+        },
+        {
+          "frame": 4307,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -24576
+          },
+          "before_z": -73728,
+          "after_z": -98304,
+          "gravity": 8192
+        },
+        {
+          "frame": 4308,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -16384
+          },
+          "before_z": -98304,
+          "after_z": -114688,
+          "gravity": 8192
+        },
+        {
+          "frame": 4309,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -8192
+          },
+          "before_z": -114688,
+          "after_z": -122880,
+          "gravity": 8192
+        },
+        {
+          "frame": 4310,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 0
+          },
+          "before_z": -122880,
+          "after_z": -122880,
+          "gravity": 8192
+        },
+        {
+          "frame": 4311,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 8192
+          },
+          "before_z": -122880,
+          "after_z": -114688,
+          "gravity": 8192
+        },
+        {
+          "frame": 4312,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 16384
+          },
+          "before_z": -114688,
+          "after_z": -98304,
+          "gravity": 8192
+        },
+        {
+          "frame": 4313,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 16384
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 24576
+          },
+          "before_z": -98304,
+          "after_z": -73728,
+          "gravity": 8192
+        },
+        {
+          "frame": 4314,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 24576
+          },
+          "after_velocity": {
+            "vx": 276480,
+            "vy": 220032,
+            "vz": 32768
+          },
+          "before_z": -73728,
+          "after_z": -40960,
+          "gravity": 8192
+        }
+      ],
+      "following_frame": {
+        "frame": 4315,
+        "ball_type": 0,
+        "link_a6": 4352
+      }
+    },
+    "DownLeft": {
+      "baseline_frames": 480,
+      "action_words_sha256": "2742c3bb291641344cb799d9832a05fe9b951ab288f32d7dd048dd312600cea0",
+      "action_replay_sha256": "2cda5d0745287a7e3f0e0ba612ba0746f9248b9a36bac2dd2e21ef4d59d01951",
+      "release_frame": 4283,
+      "ball_type": 12,
+      "release_velocity_16_16": {
+        "vx": -164608,
+        "vy": 60416,
+        "vz": -90112
+      },
+      "release_height_16_16": -90112,
+      "samples": 44,
+      "impact_count": 2,
+      "transitions": [
+        {
+          "frame": 4284,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -90112
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -81920
+          },
+          "before_z": -90112,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4285,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -81920
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -73728
+          },
+          "before_z": -172032,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4286,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -73728
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -65536
+          },
+          "before_z": -245760,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4287,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -65536
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -57344
+          },
+          "before_z": -311296,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4288,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -57344
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -49152
+          },
+          "before_z": -368640,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4289,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -40960
+          },
+          "before_z": -417792,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4290,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -32768
+          },
+          "before_z": -458752,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4291,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -24576
+          },
+          "before_z": -491520,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4292,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -16384
+          },
+          "before_z": -516096,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4293,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -8192
+          },
+          "before_z": -532480,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4294,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 0
+          },
+          "before_z": -540672,
+          "after_z": -540672,
+          "gravity": 8192
+        },
+        {
+          "frame": 4295,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 8192
+          },
+          "before_z": -540672,
+          "after_z": -532480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4296,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 16384
+          },
+          "before_z": -532480,
+          "after_z": -516096,
+          "gravity": 8192
+        },
+        {
+          "frame": 4297,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 16384
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 24576
+          },
+          "before_z": -516096,
+          "after_z": -491520,
+          "gravity": 8192
+        },
+        {
+          "frame": 4298,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 24576
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 32768
+          },
+          "before_z": -491520,
+          "after_z": -458752,
+          "gravity": 8192
+        },
+        {
+          "frame": 4299,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 32768
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 40960
+          },
+          "before_z": -458752,
+          "after_z": -417792,
+          "gravity": 8192
+        },
+        {
+          "frame": 4300,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 40960
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 49152
+          },
+          "before_z": -417792,
+          "after_z": -368640,
+          "gravity": 8192
+        },
+        {
+          "frame": 4301,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 49152
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 57344
+          },
+          "before_z": -368640,
+          "after_z": -311296,
+          "gravity": 8192
+        },
+        {
+          "frame": 4302,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 57344
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 65536
+          },
+          "before_z": -311296,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4303,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 65536
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 73728
+          },
+          "before_z": -245760,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4304,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 73728
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 81920
+          },
+          "before_z": -172032,
+          "after_z": -90112,
+          "gravity": 8192
+        },
+        {
+          "frame": 4305,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 81920
+          },
+          "after_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 90112
+          },
+          "before_z": -90112,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4306,
+          "kind": "impact",
+          "before_velocity": {
+            "vx": -164608,
+            "vy": 60416,
+            "vz": 90112
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -49152
+          },
+          "before_z": 0,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4307,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -49152
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -40960
+          },
+          "before_z": 0,
+          "after_z": -40960,
+          "gravity": 8192
+        },
+        {
+          "frame": 4308,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -40960
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -32768
+          },
+          "before_z": -40960,
+          "after_z": -73728,
+          "gravity": 8192
+        },
+        {
+          "frame": 4309,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -32768
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -24576
+          },
+          "before_z": -73728,
+          "after_z": -98304,
+          "gravity": 8192
+        },
+        {
+          "frame": 4310,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -24576
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -16384
+          },
+          "before_z": -98304,
+          "after_z": -114688,
+          "gravity": 8192
+        },
+        {
+          "frame": 4311,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -16384
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -8192
+          },
+          "before_z": -114688,
+          "after_z": -122880,
+          "gravity": 8192
+        },
+        {
+          "frame": 4312,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": -8192
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 0
+          },
+          "before_z": -122880,
+          "after_z": -122880,
+          "gravity": 8192
+        },
+        {
+          "frame": 4313,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 0
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 8192
+          },
+          "before_z": -122880,
+          "after_z": -114688,
+          "gravity": 8192
+        },
+        {
+          "frame": 4314,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 8192
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 16384
+          },
+          "before_z": -114688,
+          "after_z": -98304,
+          "gravity": 8192
+        },
+        {
+          "frame": 4315,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 16384
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 24576
+          },
+          "before_z": -98304,
+          "after_z": -73728,
+          "gravity": 8192
+        },
+        {
+          "frame": 4316,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 24576
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 32768
+          },
+          "before_z": -73728,
+          "after_z": -40960,
+          "gravity": 8192
+        },
+        {
+          "frame": 4317,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 32768
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 40960
+          },
+          "before_z": -40960,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4318,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 40960
+          },
+          "after_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 49152
+          },
+          "before_z": 0,
+          "after_z": 49152,
+          "gravity": 8192
+        },
+        {
+          "frame": 4319,
+          "kind": "impact",
+          "before_velocity": {
+            "vx": -123456,
+            "vy": 45312,
+            "vz": 49152
+          },
+          "after_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": -28672
+          },
+          "before_z": 49152,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4320,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": -28672
+          },
+          "after_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": -20480
+          },
+          "before_z": 0,
+          "after_z": -20480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4321,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": -20480
+          },
+          "after_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": -12288
+          },
+          "before_z": -20480,
+          "after_z": -32768,
+          "gravity": 8192
+        },
+        {
+          "frame": 4322,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": -12288
+          },
+          "after_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": -4096
+          },
+          "before_z": -32768,
+          "after_z": -36864,
+          "gravity": 8192
+        },
+        {
+          "frame": 4323,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": -4096
+          },
+          "after_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": 4096
+          },
+          "before_z": -36864,
+          "after_z": -32768,
+          "gravity": 8192
+        },
+        {
+          "frame": 4324,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": 4096
+          },
+          "after_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": 12288
+          },
+          "before_z": -32768,
+          "after_z": -20480,
+          "gravity": 8192
+        },
+        {
+          "frame": 4325,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": 12288
+          },
+          "after_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": 20480
+          },
+          "before_z": -20480,
+          "after_z": 0,
+          "gravity": 8192
+        },
+        {
+          "frame": 4326,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": 20480
+          },
+          "after_velocity": {
+            "vx": -92592,
+            "vy": 33984,
+            "vz": 28672
+          },
+          "before_z": 0,
+          "after_z": 28672,
+          "gravity": 8192
+        }
+      ],
+      "following_frame": {
+        "frame": 4327,
+        "ball_type": 1,
+        "link_a6": 0
+      }
+    },
+    "Left": {
+      "baseline_frames": 480,
+      "action_words_sha256": "eb6fe0ea6013321fdb2fa93b83f5dcd331bcbec175e1dea6a0d39b4a68a0bb68",
+      "action_replay_sha256": "01cfe5fff84745ca83f69691aa748e06b8f3dc41f65d39abd6cdfeb459e3de99",
+      "release_frame": 4283,
+      "ball_type": 12,
+      "release_velocity_16_16": {
+        "vx": -236544,
+        "vy": -25856,
+        "vz": -90112
+      },
+      "release_height_16_16": -90112,
+      "samples": 4,
+      "impact_count": 0,
+      "transitions": [
+        {
+          "frame": 4284,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -90112
+          },
+          "after_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -81920
+          },
+          "before_z": -90112,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4285,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -81920
+          },
+          "after_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -73728
+          },
+          "before_z": -172032,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4286,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -73728
+          },
+          "after_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -65536
+          },
+          "before_z": -245760,
+          "after_z": -311296,
+          "gravity": 8192
+        }
+      ],
+      "following_frame": {
+        "frame": 4287,
+        "ball_type": 0,
+        "link_a6": 3584
+      }
+    },
+    "UpLeft": {
+      "baseline_frames": 480,
+      "action_words_sha256": "abee999d70f684b6f5ccb708606c992f1e68ebebcc456d6c9f7f7e06ac5de8ce",
+      "action_replay_sha256": "2283cc7d17c1b00c16c51afeb0ab4e90e965b1dd1ecdc445a659ee0e10783e38",
+      "release_frame": 4283,
+      "ball_type": 12,
+      "release_velocity_16_16": {
+        "vx": -236544,
+        "vy": -25856,
+        "vz": -90112
+      },
+      "release_height_16_16": -90112,
+      "samples": 4,
+      "impact_count": 0,
+      "transitions": [
+        {
+          "frame": 4284,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -90112
+          },
+          "after_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -81920
+          },
+          "before_z": -90112,
+          "after_z": -172032,
+          "gravity": 8192
+        },
+        {
+          "frame": 4285,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -81920
+          },
+          "after_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -73728
+          },
+          "before_z": -172032,
+          "after_z": -245760,
+          "gravity": 8192
+        },
+        {
+          "frame": 4286,
+          "kind": "airborne",
+          "before_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -73728
+          },
+          "after_velocity": {
+            "vx": -236544,
+            "vy": -25856,
+            "vz": -65536
+          },
+          "before_z": -245760,
+          "after_z": -311296,
+          "gravity": 8192
+        }
+      ],
+      "following_frame": {
+        "frame": 4287,
+        "ball_type": 0,
+        "link_a6": 3584
+      }
+    }
+  },
+  "limitations": [
+    "One saved state, player, weather and control configuration; B is not proven to mean a normal pass in every context.",
+    "Frame-end words, not the instruction that initialized each velocity.",
+    "Impact labels are inferred from frame-end changes; no bounce instruction hooks are present in these traces.",
+    "Observed impact equations describe only these recorded cases; they do not establish all branches, flags or weather behavior.",
+    "Ball type changes and later player links are not proof of their cause.",
+    "Native-to-web scale, receiver choice and all general pass rules remain unresolved.",
+    "ROM and raw traces remain local; equality covers recorded fields only."
+  ]
+}

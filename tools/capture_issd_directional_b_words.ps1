@@ -1,0 +1,28 @@
+param([Parameter(Mandatory=$true)][ValidateSet('Up','UpRight','DownRight','Down','DownLeft','Left','UpLeft')][string[]]$Directions)
+$ErrorActionPreference = 'Stop'
+$taskRoot = Split-Path -Parent $PSScriptRoot
+$taskExe = Join-Path $taskRoot 'analysis\movement-progression-probe\bizhawk-2.11\EmuHawk.exe'
+$taskLua = Join-Path $taskRoot 'tools\probe_issd_directional_b_ball.lua'
+$taskRom = Join-Path $taskRoot 'International Superstar Soccer Deluxe\International Superstar Soccer Deluxe (USA).sfc'
+foreach ($taskDirection in $Directions) {
+ $taskOutput = Join-Path $taskRoot "analysis\directional-b-words\$taskDirection"
+ New-Item -ItemType Directory -Force -Path $taskOutput | Out-Null
+ $taskWords = Join-Path $taskOutput 'words.jsonl'
+ if (Test-Path -LiteralPath $taskWords) { throw "Captura existente preservada: $taskWords" }
+ $taskConfig = Join-Path $taskOutput 'config.ini'
+ Copy-Item -LiteralPath (Join-Path $taskRoot 'analysis\normal-pass-b-directions-v2\Right\config.ini') -Destination $taskConfig
+ $env:ISSD_AUTO_OUTPUT_DIR = $taskOutput
+ $env:ISSD_BALL_WORDS_OUTPUT = $taskWords
+ $env:ISSD_AUTO_PROBE_SCRIPT = Join-Path $taskRoot 'tools\automate_issd_probe.lua'
+ $env:ISSD_AUTO_REPLAY_STATE = Join-Path $taskRoot 'analysis\bsnes-shared-state\issd-auto-probe-20261102-211624-trigger.State'
+ $env:ISSD_AUTO_SCENARIO = 'two_player_action_observation'
+ $env:ISSD_AUTO_P2_BUTTON = 'B'
+ $env:ISSD_AUTO_P2_ACTION = '1'
+ $env:ISSD_AUTO_P2_ACTION_DIRECTION = $taskDirection
+ $env:ISSD_AUTO_ACTION_EVERY_FRAME = '1'
+ $taskArgs = @('--config="' + $taskConfig + '"', '--lua="' + $taskLua + '"', '"' + $taskRom + '"')
+ $taskProcess = Start-Process -FilePath $taskExe -ArgumentList $taskArgs -WorkingDirectory (Split-Path $taskExe) -WindowStyle Hidden -PassThru
+ if (-not $taskProcess.WaitForExit(60000)) { Stop-Process -Id $taskProcess.Id -Force; throw "Replay expirou: $taskDirection" }
+ if ($taskProcess.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $taskWords)) { throw "Replay não concluiu: $taskDirection" }
+ Write-Output "Captura concluída: $taskDirection"
+}
