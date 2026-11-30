@@ -1,5 +1,5 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Up','UpRight','DownRight','Down','DownLeft','Left','UpLeft')][string[]]$Directions,
- [ValidateSet('directional-b-words','directional-b-ground')][string]$Group='directional-b-words', [switch]$GroundHooks)
+ [ValidateSet('directional-b-words','directional-b-ground','directional-b-transition')][string]$Group='directional-b-words', [switch]$GroundHooks, [switch]$TransitionHooks)
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $taskExe = Join-Path $taskRoot 'analysis\movement-progression-probe\bizhawk-2.11\EmuHawk.exe'
@@ -15,6 +15,7 @@ foreach ($taskDirection in $Directions) {
  $env:ISSD_AUTO_OUTPUT_DIR = $taskOutput
  $env:ISSD_BALL_WORDS_OUTPUT = $taskWords
  if ($GroundHooks) { $env:ISSD_BALL_HOOKS_OUTPUT = Join-Path $taskOutput 'ground-hooks.jsonl' } else { Remove-Item Env:ISSD_BALL_HOOKS_OUTPUT -ErrorAction SilentlyContinue }
+ if ($TransitionHooks) { $env:ISSD_BALL_TRANSITION_OUTPUT = Join-Path $taskOutput 'transition-hooks.jsonl' } else { Remove-Item Env:ISSD_BALL_TRANSITION_OUTPUT -ErrorAction SilentlyContinue }
  $env:ISSD_AUTO_PROBE_SCRIPT = Join-Path $taskRoot 'tools\automate_issd_probe.lua'
  $env:ISSD_AUTO_REPLAY_STATE = Join-Path $taskRoot 'analysis\bsnes-shared-state\issd-auto-probe-20261102-211624-trigger.State'
  $env:ISSD_AUTO_SCENARIO = 'two_player_action_observation'

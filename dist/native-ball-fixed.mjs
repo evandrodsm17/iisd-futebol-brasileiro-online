@@ -51,6 +51,19 @@ export function observedDirectionalBGroundDrag({ballType,weather,linkA6,timer,ve
   return {timer:12,velocityX:toWords(reduce(x)),velocityY:toWords(reduce(y))};
 }
 
+/** Two instrumented slow final impacts before a type-1 free ball rolls.
+ * Values are at entry to 83:882A, after vertical acceleration. This returns
+ * only the observed ball fields, not all side effects of the original code. */
+export function observedDirectionalBGroundTransition({ballType,weather,flags,parameter,linkA6,timer,positionZ,velocityZ,velocityX,velocityY}) {
+  if(weather!==1||flags!==1||linkA6!==0||timer!==16||!((ballType===2&&parameter===4)||(ballType===12&&parameter===1)))return null;
+  const read=(v,label)=>word(v?.integer,`${label}.integer`)*65536+word(v?.fraction,`${label}.fraction`);
+  const z=read(positionZ,'positionZ'),vz=read(velocityZ,'velocityZ'),x=read(velocityX,'velocityX'),y=read(velocityY,'velocityY');
+  if(z!==28672||vz!==36864)return null;
+  if(!((ballType===2&&x===128319&&y===0x100000000-128319)||(ballType===12&&x===0x100000000-92592&&y===33984)))return null;
+  return {ballType:1,timer:12,positionZ:{integer:0,fraction:0},velocityZ:{integer:0,fraction:0},
+    velocityX:{...velocityX},velocityY:{...velocityY}};
+}
+
 /** The single observed type-2 bounce branch: positive horizontal velocities,
  * first impact, weather value 1 and the captured vertical speed of 1.5 native units.
  * Other conditions return null until their branches are validated. */

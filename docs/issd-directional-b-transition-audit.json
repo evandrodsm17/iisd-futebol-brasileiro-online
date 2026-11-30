@@ -1,0 +1,50 @@
+{
+  "schema": "issd-directional-b-transition-audit/v1",
+  "rom_sha256": "d2fe66c1ce66c65ce14e478c94be2e616f9e2cad374b5783a6a64d3c1a99cfa9",
+  "state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "cases": {
+    "UpRight": {
+      "words_sha256": "365772428545cc11662b0097b894d28f9495821e8b96a6810ac0f7c79bf1816a",
+      "hooks_sha256": "86c6a65c9571efca9d27451175a028c212749a802c0ea48e0463611f75a3afa1",
+      "prior_type": 2,
+      "parameter": 4,
+      "flags": 1,
+      "hook_frame": 4324,
+      "frame_end": 4325,
+      "entry_z_16_16": 28672,
+      "entry_vz_16_16": 36864,
+      "halved_vz_16_16": 18432,
+      "ground_timer": 12,
+      "ground_velocity_16_16": {
+        "x": 128319,
+        "y": -128319
+      },
+      "first_drag_frame_end": 4338
+    },
+    "DownLeft": {
+      "words_sha256": "2742c3bb291641344cb799d9832a05fe9b951ab288f32d7dd048dd312600cea0",
+      "hooks_sha256": "1c9ab531a2c227e276838309100599f215c0bc78af2d084fb5a844f59c62be93",
+      "prior_type": 12,
+      "parameter": 1,
+      "flags": 1,
+      "hook_frame": 4326,
+      "frame_end": 4327,
+      "entry_z_16_16": 28672,
+      "entry_vz_16_16": 36864,
+      "halved_vz_16_16": 18432,
+      "ground_timer": 12,
+      "ground_velocity_16_16": {
+        "x": -92592,
+        "y": 33984
+      },
+      "first_drag_frame_end": 4340
+    }
+  },
+  "limitations": [
+    "Two directional inputs, one saved state and weather value 1; configured meaning of B is not proven.",
+    "Hooks are before instructions in this BizHawk core; the matching frame-end state confirms the observed transition.",
+    "The half-velocity threshold is a branch observation; other flags, types, weather and landing velocities are not generalized.",
+    "Conversion to browser coordinates and the full pass decision remain unvalidated.",
+    "Original ROM and raw capture files remain local."
+  ]
+}

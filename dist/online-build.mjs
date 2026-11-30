@@ -1,2 +1,2 @@
 // Gerado por npm run build:identity. Não editar manualmente.
-export const ONLINE_BUILD = '3a85635289873ce3e63fb8baca44b0d1ee5e3d422989fdbb20ed4e7e44c64f4f';
+export const ONLINE_BUILD = '8a79c4f3c79cc7c66c65520697fb75843e27cf70d097853a7f41e27ae092df0d';
