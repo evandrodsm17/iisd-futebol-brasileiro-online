@@ -1,0 +1,143 @@
+{
+  "schema": "issd-directional-b-ball-observations/v1",
+  "declared_state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "neutral_trace_sha256": "6eb6e5672ac8b96c40f7c02d437a2182f6a517d7c2ad98592b8db41ed832b47f",
+  "actor": 6400,
+  "cases": {
+    "Up": {
+      "baseline_samples": 240,
+      "action_trace_sha256": "1fb55062dbf88e7a7363655c0f3aa93b1df95b7c89207a9c516f580b5289f757",
+      "release_elapsed_from_trigger": 485,
+      "first_observed_release_ticks_after_input": 5,
+      "release_frame": 4281,
+      "ball_type": 2,
+      "ball_height_integer_signed": -2,
+      "velocity_integer_words_signed": [
+        -1,
+        -4,
+        -2
+      ],
+      "control_link_a6": 6400,
+      "control_ball_type": 0
+    },
+    "UpRight": {
+      "baseline_samples": 240,
+      "action_trace_sha256": "d398adeb382ccd4488ae8d29867ed68670a5f0dfe58fc8d6e7463c8c8019890b",
+      "release_elapsed_from_trigger": 485,
+      "first_observed_release_ticks_after_input": 5,
+      "release_frame": 4281,
+      "ball_type": 2,
+      "ball_height_integer_signed": -2,
+      "velocity_integer_words_signed": [
+        3,
+        -4,
+        -2
+      ],
+      "control_link_a6": 6400,
+      "control_ball_type": 0
+    },
+    "Right": {
+      "baseline_samples": 240,
+      "action_trace_sha256": "5d450961bf5e4488c8f726a4356cd59dca5c315798fe5c49952a3f61d10eeada",
+      "release_elapsed_from_trigger": 485,
+      "first_observed_release_ticks_after_input": 5,
+      "release_frame": 4281,
+      "ball_type": 2,
+      "ball_height_integer_signed": -2,
+      "velocity_integer_words_signed": [
+        7,
+        1,
+        -2
+      ],
+      "control_link_a6": 6400,
+      "control_ball_type": 0
+    },
+    "DownRight": {
+      "baseline_samples": 240,
+      "action_trace_sha256": "e27433c9be8aa28d5e4917142d74cc5fe55d44efba7230eec554f64f54726c9e",
+      "release_elapsed_from_trigger": 485,
+      "first_observed_release_ticks_after_input": 5,
+      "release_frame": 4281,
+      "ball_type": 2,
+      "ball_height_integer_signed": -2,
+      "velocity_integer_words_signed": [
+        7,
+        1,
+        -2
+      ],
+      "control_link_a6": 6400,
+      "control_ball_type": 0
+    },
+    "Down": {
+      "baseline_samples": 240,
+      "action_trace_sha256": "63fc4a4dd821fef38b737b9d0a9223d900ef1358d340892700b5f01540c47c85",
+      "release_elapsed_from_trigger": 485,
+      "first_observed_release_ticks_after_input": 5,
+      "release_frame": 4281,
+      "ball_type": 2,
+      "ball_height_integer_signed": -2,
+      "velocity_integer_words_signed": [
+        5,
+        4,
+        -2
+      ],
+      "control_link_a6": 6400,
+      "control_ball_type": 0
+    },
+    "DownLeft": {
+      "baseline_samples": 240,
+      "action_trace_sha256": "2843fc5218e32597bc3c66a66ee83d97da304a58f27c55c32ebf3ff3b28a82f1",
+      "release_elapsed_from_trigger": 487,
+      "first_observed_release_ticks_after_input": 7,
+      "release_frame": 4283,
+      "ball_type": 12,
+      "ball_height_integer_signed": -2,
+      "velocity_integer_words_signed": [
+        -3,
+        0,
+        -2
+      ],
+      "control_link_a6": 6400,
+      "control_ball_type": 0
+    },
+    "Left": {
+      "baseline_samples": 240,
+      "action_trace_sha256": "b85a87d927c97bcee9e65c8e5c48ef41af1c5a99ff98de93346d3ab1d740f044",
+      "release_elapsed_from_trigger": 487,
+      "first_observed_release_ticks_after_input": 7,
+      "release_frame": 4283,
+      "ball_type": 12,
+      "ball_height_integer_signed": -2,
+      "velocity_integer_words_signed": [
+        -4,
+        -1,
+        -2
+      ],
+      "control_link_a6": 6400,
+      "control_ball_type": 0
+    },
+    "UpLeft": {
+      "baseline_samples": 240,
+      "action_trace_sha256": "a86040ce4909f06511ecfab6ad549c21cc8731f226538581336173ae078a63fa",
+      "release_elapsed_from_trigger": 487,
+      "first_observed_release_ticks_after_input": 7,
+      "release_frame": 4283,
+      "ball_type": 12,
+      "ball_height_integer_signed": -2,
+      "velocity_integer_words_signed": [
+        -4,
+        -1,
+        -2
+      ],
+      "control_link_a6": 6400,
+      "control_ball_type": 0
+    }
+  },
+  "limitations": [
+    "One declared saved state, one player and one control configuration; B is not proven to mean a normal pass in every context.",
+    "Ball velocities and height contain integer words only; fractional words and launch-instruction timing were not captured.",
+    "Signed height is a native representation, not an observed world-to-web scale.",
+    "Baseline agreement covers recorded fields only; hidden state and later contacts are not proven equal.",
+    "Eight controller inputs do not prove the general selection, power, friction, direction or trajectory rules."
+  ]
+}
