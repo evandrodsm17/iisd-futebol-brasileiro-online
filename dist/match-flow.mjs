@@ -85,7 +85,7 @@ export function planCpuKeeperDistribution(players,keeper,ball,field){
  const eligible=players.filter(player=>player.team!==keeper.team||player===keeper||!cpuPassLaneBlocked(players,keeper.team,ball,player));
  const target=choosePassTarget(eligible,keeper,ball,direction);
  if(!target)return null;
- return {...planGroundPass(ball,direction,target),target};
+ return {...planGroundPass(ball,direction,target,'keeper'),target};
 }
 
 // Playable browser policy, not recovered ISSD tactics. Prefer a nearby

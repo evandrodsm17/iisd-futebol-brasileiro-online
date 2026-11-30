@@ -19,7 +19,7 @@ test('uncontrolled outfield players keep shape and closest defender pursues',()=
 
 test('a pass to an uncontrolled teammate can be collected and transfers control',()=>{
  const passer={team:0,x:50,y:50,vx:0,vy:0},receiver={team:0,x:90,y:50,vx:0,vy:0};
- const ball={x:50,y:50,z:0,vx:0,vy:0,owner:null,passRolling:true};
+ const ball={x:50,y:50,z:0,vx:0,vy:0,owner:null,passRolling:true,passSender:passer};
  const target=choosePassTarget([passer,receiver],passer,ball,{x:1,y:0});
  assert.equal(target,receiver);
  const plan=planGroundPass(ball,{x:1,y:0},target);ball.vx=plan.direction.x*plan.speed;ball.vy=plan.direction.y*plan.speed;
