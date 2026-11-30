@@ -1,11 +1,12 @@
-param([Parameter(Mandatory=$true)][ValidateSet('Up','UpRight','DownRight','Down','DownLeft','Left','UpLeft')][string[]]$Directions)
+param([Parameter(Mandatory=$true)][ValidateSet('Up','UpRight','DownRight','Down','DownLeft','Left','UpLeft')][string[]]$Directions,
+ [ValidateSet('directional-b-words','directional-b-ground')][string]$Group='directional-b-words', [switch]$GroundHooks)
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
 $taskExe = Join-Path $taskRoot 'analysis\movement-progression-probe\bizhawk-2.11\EmuHawk.exe'
 $taskLua = Join-Path $taskRoot 'tools\probe_issd_directional_b_ball.lua'
 $taskRom = Join-Path $taskRoot 'International Superstar Soccer Deluxe\International Superstar Soccer Deluxe (USA).sfc'
 foreach ($taskDirection in $Directions) {
- $taskOutput = Join-Path $taskRoot "analysis\directional-b-words\$taskDirection"
+ $taskOutput = Join-Path $taskRoot "analysis\$Group\$taskDirection"
  New-Item -ItemType Directory -Force -Path $taskOutput | Out-Null
  $taskWords = Join-Path $taskOutput 'words.jsonl'
  if (Test-Path -LiteralPath $taskWords) { throw "Captura existente preservada: $taskWords" }
@@ -13,6 +14,7 @@ foreach ($taskDirection in $Directions) {
  Copy-Item -LiteralPath (Join-Path $taskRoot 'analysis\normal-pass-b-directions-v2\Right\config.ini') -Destination $taskConfig
  $env:ISSD_AUTO_OUTPUT_DIR = $taskOutput
  $env:ISSD_BALL_WORDS_OUTPUT = $taskWords
+ if ($GroundHooks) { $env:ISSD_BALL_HOOKS_OUTPUT = Join-Path $taskOutput 'ground-hooks.jsonl' } else { Remove-Item Env:ISSD_BALL_HOOKS_OUTPUT -ErrorAction SilentlyContinue }
  $env:ISSD_AUTO_PROBE_SCRIPT = Join-Path $taskRoot 'tools\automate_issd_probe.lua'
  $env:ISSD_AUTO_REPLAY_STATE = Join-Path $taskRoot 'analysis\bsnes-shared-state\issd-auto-probe-20261102-211624-trigger.State'
  $env:ISSD_AUTO_SCENARIO = 'two_player_action_observation'

@@ -1,0 +1,204 @@
+{
+  "schema": "issd-directional-b-ground-audit/v1",
+  "rom_sha256": "d2fe66c1ce66c65ce14e478c94be2e616f9e2cad374b5783a6a64d3c1a99cfa9",
+  "state_sha256": "434aad71aee291e84d4116fca42c92647e44e3157dfa2a825c72a740f698e8f9",
+  "weather": 1,
+  "timer_reset": 12,
+  "interval_frames": 13,
+  "rom_offsets": {
+    "019240": 59,
+    "01933b": 33,
+    "01935c": 87,
+    "00a6d7": 6
+  },
+  "cases": {
+    "UpRight": {
+      "words_sha256": "365772428545cc11662b0097b894d28f9495821e8b96a6810ac0f7c79bf1816a",
+      "hooks_sha256": "769558b6ca7754cedd802762b6825eb83312d0a4790a550af47ffb900e78bbb0",
+      "updates": [
+        {
+          "hook_frame": 4337,
+          "frame_end": 4338,
+          "timer": 12,
+          "before": {
+            "x": 128319,
+            "y": -128319
+          },
+          "after": {
+            "x": 96238,
+            "y": -96238
+          }
+        },
+        {
+          "hook_frame": 4350,
+          "frame_end": 4351,
+          "timer": 12,
+          "before": {
+            "x": 96238,
+            "y": -96238
+          },
+          "after": {
+            "x": 72178,
+            "y": -72178
+          }
+        },
+        {
+          "hook_frame": 4363,
+          "frame_end": 4364,
+          "timer": 12,
+          "before": {
+            "x": 72178,
+            "y": -72178
+          },
+          "after": {
+            "x": 54133,
+            "y": -54133
+          }
+        },
+        {
+          "hook_frame": 4376,
+          "frame_end": 4377,
+          "timer": 12,
+          "before": {
+            "x": 54133,
+            "y": -54133
+          },
+          "after": {
+            "x": 40599,
+            "y": -40599
+          }
+        },
+        {
+          "hook_frame": 4389,
+          "frame_end": 4390,
+          "timer": 12,
+          "before": {
+            "x": 40599,
+            "y": -40599
+          },
+          "after": {
+            "x": 30448,
+            "y": -30448
+          }
+        },
+        {
+          "hook_frame": 4402,
+          "frame_end": 4403,
+          "timer": 12,
+          "before": {
+            "x": 30448,
+            "y": -30448
+          },
+          "after": {
+            "x": 22836,
+            "y": -22836
+          }
+        },
+        {
+          "hook_frame": 4415,
+          "frame_end": 4416,
+          "timer": 12,
+          "before": {
+            "x": 22836,
+            "y": -22836
+          },
+          "after": {
+            "x": 17127,
+            "y": -17127
+          }
+        },
+        {
+          "hook_frame": 4428,
+          "frame_end": 4429,
+          "timer": 12,
+          "before": {
+            "x": 17127,
+            "y": -17127
+          },
+          "after": {
+            "x": 12844,
+            "y": -12844
+          }
+        },
+        {
+          "hook_frame": 4441,
+          "frame_end": 4442,
+          "timer": 12,
+          "before": {
+            "x": 12844,
+            "y": -12844
+          },
+          "after": {
+            "x": 9633,
+            "y": -9633
+          }
+        }
+      ]
+    },
+    "DownLeft": {
+      "words_sha256": "2742c3bb291641344cb799d9832a05fe9b951ab288f32d7dd048dd312600cea0",
+      "hooks_sha256": "f11f40e35757adab8c1fb0335b829a763cc79fd2251256e937561a920b7583d7",
+      "updates": [
+        {
+          "hook_frame": 4339,
+          "frame_end": 4340,
+          "timer": 12,
+          "before": {
+            "x": -92592,
+            "y": 33984
+          },
+          "after": {
+            "x": -69444,
+            "y": 25488
+          }
+        },
+        {
+          "hook_frame": 4352,
+          "frame_end": 4353,
+          "timer": 12,
+          "before": {
+            "x": -69444,
+            "y": 25488
+          },
+          "after": {
+            "x": -52083,
+            "y": 19116
+          }
+        },
+        {
+          "hook_frame": 4365,
+          "frame_end": 4366,
+          "timer": 12,
+          "before": {
+            "x": -52083,
+            "y": 19116
+          },
+          "after": {
+            "x": -39061,
+            "y": 14337
+          }
+        },
+        {
+          "hook_frame": 4378,
+          "frame_end": 4379,
+          "timer": 12,
+          "before": {
+            "x": -39061,
+            "y": 14337
+          },
+          "after": {
+            "x": -29295,
+            "y": 10752
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Two directions, one saved state and weather value 1; B is not proven to be a normal pass in every context.",
+    "Hooks occur before instructions in this BizHawk core; matching frame-end values corroborate the observed writes.",
+    "Other weather, thresholds, bounce paths, receiver selection and native-to-web scaling remain unvalidated.",
+    "The native ground phase begins after airborne motion; browser passes currently start on the ground.",
+    "Original ROM and raw capture files remain local."
+  ]
+}

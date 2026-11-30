@@ -34,6 +34,23 @@ export function advanceNativeAirborneHeight(position, velocity, acceleration) {
   return {position:nextPosition, velocity:nextVelocity};
 }
 
+/** Observed type-1 free-ball drag when the native countdown reaches zero.
+ * Covers weather 1 and component magnitudes >= 0x1000 only. It does not
+ * decide when a web pass enters this native state or implement stop flags.
+ */
+export function observedDirectionalBGroundDrag({ballType,weather,linkA6,timer,velocityX,velocityY}) {
+  if(ballType!==1||weather!==1||linkA6!==0||timer!==0)return null;
+  const fromWords=(v,label)=>{
+    const raw=word(v?.integer,`${label}.integer`)*65536+word(v?.fraction,`${label}.fraction`);
+    return raw>=0x80000000?raw-0x100000000:raw;
+  };
+  const x=fromWords(velocityX,'velocityX'),y=fromWords(velocityY,'velocityY');
+  if(Math.abs(x)<0x1000||Math.abs(y)<0x1000||Math.abs(x)>0x7fffffff||Math.abs(y)>0x7fffffff)return null;
+  const reduce=value=>{const magnitude=Math.abs(value),result=Math.floor(magnitude/2)+Math.floor(magnitude/4);return value<0?-result:result;};
+  const toWords=value=>{const raw=value<0?value+0x100000000:value;return {integer:Math.floor(raw/65536),fraction:raw%65536};};
+  return {timer:12,velocityX:toWords(reduce(x)),velocityY:toWords(reduce(y))};
+}
+
 /** The single observed type-2 bounce branch: positive horizontal velocities,
  * first impact, weather value 1 and the captured vertical speed of 1.5 native units.
  * Other conditions return null until their branches are validated. */
